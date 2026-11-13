@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vicorp Review — Đặt đơn đánh giá 5 sao</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .gradient-bg{background:linear-gradient(135deg,#6d28d9 0%,#4f46e5 45%,#7c3aed 100%)}
+  .card-hover{transition:all .2s}
+  .card-hover:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.12)}
+  .pick.active{border-color:#7c3aed;background:#f5f3ff;box-shadow:0 0 0 2px #7c3aed}
+  .hidden{display:none!important}
+  .spin{animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(255,255,255,.18), transparent 60%),
+      radial-gradient(900px 400px at 100% 10%, rgba(236,72,153,.28), transparent 55%),
+      linear-gradient(150deg,#5b21b6 0%,#4338ca 45%,#6d28d9 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), transparent 85%);
+  }
+  .hero-inner{position:relative;z-index:2}
+  .logo-mark{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    backdrop-filter:blur(8px);font-weight:800;font-size:22px;letter-spacing:-1px;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);
+  }
+  .badge-pill{
+    display:inline-flex;align-items:center;gap:.45rem;font-size:.75rem;font-weight:600;
+    padding:.42rem .85rem;border-radius:999px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(8px);
+  }
+  .hero-title{
+    font-weight:800;letter-spacing:-.03em;line-height:1.05;
+    text-shadow:0 2px 30px rgba(0,0,0,.25);
+  }
+  .hero-accent{
+    background:linear-gradient(90deg,#fde68a,#fbcfe8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cta-primary{
+    background:#fff;color:#5b21b6;font-weight:700;
+    box-shadow:0 10px 30px rgba(0,0,0,.22);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .cta-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+  .cta-ghost{
+    border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:600;
+    transition:background .18s ease;
+  }
+  .cta-ghost:hover{background:rgba(255,255,255,.12)}
+  .trust-item{display:flex;align-items:center;gap:.4rem;font-size:.85rem;opacity:.9}
+</style>
+
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<header class="hero">
+  <div class="hero-inner max-w-4xl mx-auto px-4 py-16 md:py-24 text-center">
+
+    <!-- brand -->
+    <div class="flex items-center justify-center gap-3 mb-7">
+      <div class="logo-mark">V</div>
+      <div class="text-left">
+        <div class="text-lg font-bold leading-tight tracking-tight">Vicorp Review</div>
+        <div class="text-[11px] uppercase tracking-[0.18em] opacity-70">Premium Reviews</div>
+      </div>
+    </div>
+
+    <!-- badge -->
+    <div class="badge-pill mb-5">
+      <span>🛡️</span> Bảo hành 30 ngày · Hoàn tiền nếu bị gỡ
+    </div>
+
+    <!-- title -->
+    <h1 class="hero-title text-4xl md:text-6xl">
+      Đánh giá <span class="hero-accent">5 sao</span> chuyên nghiệp
+    </h1>
+    <p class="mt-5 text-base md:text-lg opacity-90 max-w-xl mx-auto leading-relaxed">
+      Tăng uy tín doanh nghiệp của bạn trên Google, TripAdvisor &amp; Yelp
+      với đánh giá chất lượng, tự nhiên và bền vững.
+    </p>
+
+    <!-- CTA -->
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="#dat-don" class="cta-primary w-full sm:w-auto px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
+        Đặt đơn ngay <span class="text-lg">→</span>
+      </a>
+      <a href="#dat-don" class="cta-ghost w-full sm:w-auto px-8 py-3.5 rounded-full inline-flex items-center justify-center">
+        Xem bảng giá
+      </a>
+    </div>
+
+    <!-- trust -->
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+      <span class="trust-item"><span>🔵</span> Google</span>
+      <span class="trust-item"><span>🟢</span> TripAdvisor</span>
+      <span class="trust-item"><span>🔴</span> Yelp</span>
+      <span class="trust-item"><span>⚡</span> Xử lý nhanh 1–2 ngày</span>
+    </div>
+
+    <!-- stats -->
+    <div class="mt-10 grid grid-cols-3 gap-3 max-w-lg mx-auto">
+      <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm py-4">
+        <div class="text-2xl font-bold">500+</div>
+        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1">Đánh giá</div>
+      </div>
+      <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm py-4">
+        <div class="text-2xl font-bold">4.9★</div>
+        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1">Hài lòng</div>
+      </div>
+      <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm py-4">
+        <div class="text-2xl font-bold">24/7</div>
+        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1">Hỗ trợ</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="dat-don" class="max-w-3xl mx-auto px-4 py-10">
+  <h2 class="text-2xl font-bold text-center mb-1">Đặt đơn dịch vụ</h2>
+  <p class="text-center text-gray-500 text-sm mb-8">Chọn dịch vụ → điền thông tin → nhận QR thanh toán</p>
+
+  <form id="orderForm" class="bg-white rounded-2xl shadow-sm p-5 md:p-7 space-y-7" novalidate>
+
+    <!-- BƯỚC 1: LOẠI DỊCH VỤ -->
+    <section>
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-6 h-6 rounded-full gradient-bg text-white text-xs flex items-center justify-center font-bold">1</span>
+        <h3 class="font-semibold">Chọn loại dịch vụ</h3>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <button type="button" data-type="5star" class="pick type-card text-left border-2 border-gray-200 rounded-xl p-4 hover:border-purple-300">
+          <div class="text-2xl">🌟</div>
+          <div class="font-semibold mt-1">Đánh giá 5 sao</div>
+          <div class="text-xs text-gray-500">Đăng review 5★ cho doanh nghiệp</div>
+        </button>
+        <button type="button" data-type="badreview" class="pick type-card text-left border-2 border-gray-200 rounded-xl p-4 hover:border-purple-300">
+          <div class="text-2xl">🛡️</div>
+          <div class="font-semibold mt-1">Xoá đánh giá xấu</div>
+          <div class="text-xs text-gray-500">Xử lý review tiêu cực</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: NỀN TẢNG -->
+    <section id="stepPlatform" class="hidden">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-6 h-6 rounded-full gradient-bg text-white text-xs flex items-center justify-center font-bold">2</span>
+        <h3 class="font-semibold">Chọn nền tảng</h3>
+      </div>
+      <div id="platformList" class="grid sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- BƯỚC 3: THÔNG TIN ĐƠN -->
+    <section id="stepDetails" class="hidden space-y-5">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full gradient-bg text-white text-xs flex items-center justify-center font-bold">3</span>
+        <h3 class="font-semibold">Thông tin đơn hàng</h3>
+      </div>
+
+      <!-- HƯỚNG DẪN LẤY LINK -->
+      <div id="guideCard" class="hidden rounded-xl border border-purple-200 bg-purple-50/70 p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-lg">📖</span>
+          <span id="guideTitle" class="font-semibold text-purple-900 text-sm"></span>
+        </div>
+        <ol id="guideSteps" class="space-y-2 text-sm text-gray-700 list-none"></ol>
+        <div class="mt-3 pt-3 border-t border-purple-200 text-xs text-gray-600">
+          <span class="font-medium">Ví dụ link hợp lệ:</span>
+          <code id="guideExample" class="block mt-1 break-all text-purple-700 bg-white/70 rounded px-2 py-1"></code>
+        </div>
+      </div>
+
+      <!-- 5 sao: 1 link -->
+      <div id="field5star" class="hidden space-y-4">
+        <div>
+          <label class="block font-medium mb-1">Link doanh nghiệp <span class="text-red-500">*</span></label>
+          <input type="url" id="link5" placeholder="https://..." class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <p class="text-xs text-gray-500 mt-1">Dán link doanh nghiệp — xem hướng dẫn phía trên</p>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Số lượng đánh giá <span class="text-red-500">*</span></label>
+          <input type="number" id="quantity" min="5" value="5" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <p class="text-xs text-gray-500 mt-1">Tối thiểu 5 đánh giá</p>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Nội dung đánh giá</label>
+          <select id="content" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+            <option value="random">🎲 Random — hệ thống tự sinh nội dung</option>
+            <option value="custom">✏️ Tuỳ chỉnh — gửi nội dung qua admin</option>
+          </select>
+          <p id="customHint" class="hidden text-xs text-orange-600 mt-1">Sau khi đặt đơn, gửi nội dung bạn muốn cho admin qua Zalo/Telegram.</p>
+        </div>
+      </div>
+
+      <!-- Bad review: nhiều link -->
+      <div id="fieldBad" class="hidden space-y-4">
+        <div>
+          <label class="block font-medium mb-1">Link đánh giá xấu <span class="text-red-500">*</span></label>
+          <textarea id="linksBad" rows="5" placeholder="Dán 1 hoặc nhiều link, mỗi link 1 dòng&#10;https://...&#10;https://..." class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
+          <p id="badCount" class="text-xs text-gray-500 mt-1">Số link hợp lệ: 0</p>
+          <p class="text-xs text-gray-500">Mỗi link 1 dòng — xem hướng dẫn phía trên</p>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Mức độ ưu tiên</label>
+          <select id="priority" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+            <option value="normal">🟡 Thường — 1.500.000₫ (4-5 ngày)</option>
+            <option value="urgent">🔴 Khẩn cấp — 2.000.000₫ (1-2 ngày)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Liên hệ -->
+      <div>
+        <label class="block font-medium mb-1">Số điện thoại / Zalo / Telegram <span class="text-red-500">*</span></label>
+        <input type="text" id="contact" placeholder="0901234567 hoặc @username" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Ghi chú (không bắt buộc)</label>
+        <textarea id="note" rows="2" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
+      </div>
+    </section>
+
+    <!-- TỔNG TIỀN -->
+    <div id="totalBox" class="hidden bg-purple-50 border border-purple-200 rounded-xl p-4 flex items-center justify-between">
+      <span class="font-medium text-purple-900">Tổng tiền</span>
+      <span id="totalAmount" class="text-2xl font-bold text-purple-700">0₫</span>
+    </div>
+
+    <button type="submit" id="submitBtn" class="hidden w-full gradient-bg text-white font-bold py-4 rounded-xl hover:opacity-90 transition disabled:opacity-60">
+      Gửi đơn hàng
+    </button>
+
+    <p id="formError" class="hidden text-red-600 text-sm text-center"></p>
+  </form>
+
+  <!-- KẾT QUẢ -->
+  <div id="result" class="hidden mt-6 bg-white rounded-2xl shadow-sm p-5 md:p-7 text-center"></div>
+</main>
+
+<footer class="bg-gray-800 text-white py-8 mt-10">
+  <div class="max-w-3xl mx-auto px-4 text-center text-sm space-y-1">
+    <p class="font-semibold mb-2">Liên hệ hỗ trợ</p>
+    <p>📱 Zalo/Hotline: 0355448915</p>
+    <p>💬 Whatsapp: +84 355 448 915</p>
+    <p class="text-gray-400 pt-3">© 2026 Vicorp Review</p>
+  </div>
+</footer>
+
+<script>
+/* ================= CONFIG ================= */
+const BANK = { code:"970422", name:"MB Bank", acc:"0355448915", holder:"NGUYEN XUAN VI" };
+const DAILY_RATE = 3;
+
+const PLATFORMS = {
+  "5star": [
+    { id:"google_vn",   label:"Google Việt Nam",   price:50000,  usd:2,  emoji:"🔵" },
+    { id:"google_intl", label:"Google Nước Ngoài", price:200000, usd:8,  emoji:"🔵" },
+    { id:"tripadvisor", label:"TripAdvisor",       price:250000, usd:10, emoji:"🟢" },
+    { id:"yelp",        label:"Yelp",              price:350000, usd:14, emoji:"🔴" },
+  ],
+  "badreview": [
+    { id:"google",      label:"Google",      price:1500000, emoji:"🔵" },
+    { id:"tripadvisor", label:"TripAdvisor", price:1500000, emoji:"🟢" },
+    { id:"yelp",        label:"Yelp",        price:1500000, emoji:"🔴" },
+  ]
+};
+
+const GUIDES = {
+  "5star": {
+    google_vn: { title:"Cách lấy link Google Việt Nam", steps:["Mở ứng dụng <b>Google Maps</b>","Tìm tên doanh nghiệp của bạn","Bấm vào doanh nghiệp → nút <b>Chia sẻ</b>","Chọn <b>Sao chép liên kết</b>","Dán link vào ô bên dưới"], example:"https://g.page/r/xxxxx  hoặc  https://maps.app.goo.gl/xxxxx" },
+    google_intl: { title:"Cách lấy link Google Nước Ngoài", steps:["Mở <b>Google Maps</b> (bản quốc tế / tiếng Anh)","Tìm doanh nghiệp của bạn","Bấm vào doanh nghiệp → <b>Share</b>","Chọn <b>Copy link</b>","Dán link vào ô bên dưới"], example:"https://goo.gl/maps/xxxxx" },
+    tripadvisor: { title:"Cách lấy link TripAdvisor", steps:["Mở app <b>TripAdvisor</b> hoặc truy cập tripadvisor.com","Tìm trang doanh nghiệp của bạn","Copy URL trên thanh địa chỉ trình duyệt","Dán link vào ô bên dưới"], example:"https://www.tripadvisor.com/Restaurant_Review-..." },
+    yelp: { title:"Cách lấy link Yelp", steps:["Mở app <b>Yelp</b> hoặc truy cập yelp.com","Vào trang doanh nghiệp của bạn","Copy URL trên thanh địa chỉ trình duyệt","Dán link vào ô bên dưới"], example:"https://www.yelp.com/biz/..." }
+  },
+  "badreview": {
+    google: { title:"Cách lấy link đánh giá xấu trên Google", steps:["Mở <b>Google Maps</b> → vào doanh nghiệp → tab <b>Đánh giá</b>","Tìm đánh giá xấu cần xoá","Bấm biểu tượng <b>⋮</b> (3 chấm) cạnh đánh giá","Chọn <b>Sao chép liên kết</b>","Dán link bên dưới — mỗi link 1 dòng nếu có nhiều đánh giá"], example:"https://www.google.com/maps/reviews/data=...  hoặc  https://g.page/r/.../review" },
+    tripadvisor: { title:"Cách lấy link đánh giá xấu trên TripAdvisor", steps:["Mở trang doanh nghiệp trên <b>TripAdvisor</b>","Vào mục <b>Reviews / Đánh giá</b>","Tìm đánh giá xấu cần xoá","Bấm <b>Share</b> trên đánh giá đó → Copy link","Dán link bên dưới — mỗi link 1 dòng"], example:"https://www.tripadvisor.com/ShowUserReviews-...#review..." },
+    yelp: { title:"Cách lấy link đánh giá xấu trên Yelp", steps:["Mở trang doanh nghiệp trên <b>Yelp</b>","Vào mục <b>Reviews</b>","Tìm đánh giá xấu cần xoá","Copy URL (có chứa <b>?hrid=</b>)","Dán link bên dưới — mỗi link 1 dòng"], example:"https://www.yelp.com/biz/...?hrid=..." }
+  }
+};
+
+/* ================= STATE ================= */
+let state = { type:null, platform:null };
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('vi-VN') + "₫";
+
+/* ================= STEP 1 ================= */
+document.querySelectorAll('.type-card').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.type-card').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.type = btn.dataset.type;
+    state.platform = null;
+    renderPlatforms();
+    $('stepPlatform').classList.remove('hidden');
+    $('stepDetails').classList.add('hidden');
+    $('totalBox').classList.add('hidden');
+    $('submitBtn').classList.add('hidden');
+    $('result').classList.add('hidden');
+    $('stepPlatform').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+});
+
+/* ================= STEP 2 ================= */
+function renderPlatforms() {
+  const list = $('platformList');
+  list.innerHTML = "";
+  PLATFORMS[state.type].forEach(p => {
+    const priceTxt = state.type === "5star" ? `${fmt(p.price)} / ${p.usd}$` : fmt(p.price);
+    const b = document.createElement('button');
+    b.type = "button";
+    b.className = "pick border-2 border-gray-200 rounded-xl p-4 text-left hover:border-purple-300";
+    b.innerHTML = `<div class="text-xl">${p.emoji} <span class="font-semibold">${p.label}</span></div>
+                   <div class="text-sm text-purple-700 font-semibold mt-1">${priceTxt}</div>`;
+    b.onclick = () => {
+      document.querySelectorAll('#platformList .pick').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.platform = p;
+      showDetails();
+      $('stepDetails').scrollIntoView({behavior:'smooth', block:'center'});
+    };
+    list.appendChild(b);
+  });
+}
+
+/* ================= STEP 3 ================= */
+function showDetails() {
+  $('stepDetails').classList.remove('hidden');
+  $('submitBtn').classList.remove('hidden');
+  $('totalBox').classList.remove('hidden');
+
+  const is5 = state.type === "5star";
+  $('field5star').classList.toggle('hidden', !is5);
+  $('fieldBad').classList.toggle('hidden', is5);
+
+  const guide = (GUIDES[state.type] || {})[state.platform.id];
+  if (guide) {
+    $('guideCard').classList.remove('hidden');
+    $('guideTitle').textContent = guide.title;
+    $('guideSteps').innerHTML = guide.steps
+      .map((s, i) => `<li class="flex gap-2"><span class="shrink-0 w-5 h-5 rounded-full bg-purple-600 text-white text-[11px] font-bold flex items-center justify-center mt-0.5">${i+1}</span><span>${s}</span></li>`)
+      .join("");
+    $('guideExample').textContent = guide.example;
+  } else {
+    $('guideCard').classList.add('hidden');
+  }
+  if (!is5) updateBadCount();
+  updateTotal();
+}
+
+/* ================= UTIL ================= */
+function validLinks() {
+  return $('linksBad').value.split(/\s+/).map(s => s.trim()).filter(s => /^https?:\/\/\S+$/.test(s));
+}
+function updateBadCount() {
+  const n = validLinks().length;
+  $('badCount').textContent = `Số link hợp lệ: ${n}`;
+  $('badCount').className = "text-xs mt-1 " + (n > 0 ? "text-green-600" : "text-gray-500");
+  updateTotal();
+}
+$('linksBad').addEventListener('input', updateBadCount);
+
+function computeTotal() {
+  if (!state.platform) return 0;
+  if (state.type === "5star") {
+    const q = parseInt($('quantity').value) || 0;
+    return state.platform.price * Math.max(q, 5);
+  }
+  const unit = $('priority').value === 'urgent' ? 2000000 : 1500000;
+  return unit * Math.max(validLinks().length, 1);
+}
+function updateTotal() { $('totalAmount').textContent = fmt(computeTotal()); }
+$('quantity').addEventListener('input', updateTotal);
+$('priority').addEventListener('change', updateTotal);
+$('content').addEventListener('change', () => {
+  $('customHint').classList.toggle('hidden', $('content').value !== 'custom');
+});
+
+/* ================= VALIDATION ================= */
+function validateUrlForPlatform(url, platformId) {
+  const u = url.toLowerCase();
+  if (platformId.startsWith("google")) {
+    return u.includes("google.com/maps") || u.includes("g.page") || u.includes("goo.gl/maps") || u.includes("maps.app.goo.gl");
+  }
+  if (platformId.includes("tripadvisor")) return u.includes("tripadvisor.com");
+  if (platformId.includes("yelp")) return u.includes("yelp.com");
+  return /^https?:\/\//.test(u);
+}
+function showError(msg) {
+  const el = $('formError');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function clearError(){ $('formError').classList.add('hidden'); }
+
+/* ================= BUILD ORDER ================= */
+function buildOrder() {
+  if (!state.type)  { showError("Vui lòng chọn loại dịch vụ."); return null; }
+  if (!state.platform) { showError("Vui lòng chọn nền tảng."); return null; }
+
+  const contact = $('contact').value.trim();
+  if (!contact) { showError("Vui lòng nhập số điện thoại / Zalo / Telegram."); return null; }
+
+  const is5 = state.type === "5star";
+  let links = [], qty = 1, content = "-", priority = "-";
+
+  if (is5) {
+    const link = $('link5').value.trim();
+    if (!link) { showError("Vui lòng nhập link doanh nghiệp."); return null; }
+    if (!/^https?:\/\/\S+$/.test(link)) { showError("Link không hợp lệ (phải bắt đầu bằng http/https)."); return null; }
+    if (!validateUrlForPlatform(link, state.platform.id)) { showError("Link không khớp nền tảng đã chọn. Hãy xem hướng dẫn lấy link phía trên."); return null; }
+    qty = parseInt($('quantity').value) || 0;
+    if (qty < 5) { showError("Số lượng tối thiểu là 5 đánh giá."); return null; }
+    if (qty > 1000) { showError("Số lượng tối đa 1000. Liên hệ admin nếu cần nhiều hơn."); return null; }
+    content = $('content').value;
+    links = [link];
+  } else {
+    links = validLinks();
+    if (links.length === 0) { showError("Vui lòng dán ít nhất 1 link đánh giá xấu."); return null; }
+    const bad = links.find(l => !validateUrlForPlatform(l, state.platform.id));
+    if (bad) { showError("Có link không đúng nền tảng: " + bad); return null; }
+    qty = links.length;
+    priority = $('priority').value;
+  }
+
+  const now = new Date();
+  const dateStr = now.toISOString().slice(0,10).replace(/-/g,'');
+  const rnd = Math.random().toString(36).substring(2,6).toUpperCase();
+
+  return {
+    orderId: `WEB-${dateStr}-${rnd}`,
+    transferNote: `YF${rnd}`,
+    total: computeTotal(), qty, is5, content, priority, links,
+    contact, note: $('note').value.trim(),
+    type: state.type,
+    platform: { id: state.platform.id, label: state.platform.label, emoji: state.platform.emoji },
+    createdAt: Date.now()
+  };
+}
+
+/* ================= SUBMIT ================= */
+$('orderForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearError();
+  $('result').classList.add('hidden');
+  const order = buildOrder();
+  if (!order) return;
+
+  const btn = $('submitBtn');
+  btn.disabled = true;
+  const oldLabel = btn.textContent;
+  btn.innerHTML = '<span class="inline-block spin">⏳</span> Đang tạo đơn...';
+
+  let saved = false;
+  try {
+    const r = await fetch('/api/create-order', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order)
+    });
+    saved = r.ok;
+  } catch (err) { saved = false; }
+
+  order.saved = saved;
+  localStorage.setItem('vicorp_pending_order', JSON.stringify(order));
+  $('orderForm').classList.add('hidden');
+  renderPayment(order);
+
+  btn.disabled = false; btn.textContent = oldLabel;
+});
+
+/* ================= COUNTDOWN ================= */
+let countdownTimer = null;
+function startCountdown(order) {
+  if (countdownTimer) clearInterval(countdownTimer);
+  const end = order.createdAt + 60 * 60 * 1000;
+  const tick = () => {
+    const el = $('countdown');
+    if (!el) { clearInterval(countdownTimer); return; }
+    const left = end - Date.now();
+    if (left <= 0) { el.textContent = "Đã hết hạn"; el.classList.add('text-red-600'); clearInterval(countdownTimer); return; }
+    const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
+    el.textContent = `${m}:${String(s).padStart(2,'0')}`;
+  };
+  tick();
+  countdownTimer = setInterval(tick, 1000);
+}
+
+/* ================= PAYMENT SCREEN ================= */
+function renderPayment(order) {
+  const qrUrl = `https://img.vietqr.io/image/${BANK.code}-${BANK.acc}-compact.png?amount=${order.total}&addInfo=${encodeURIComponent(order.transferNote)}&accountName=${encodeURIComponent(BANK.holder)}`;
+  const days = order.is5 ? Math.ceil(order.qty / DAILY_RATE) : null;
+
+  const html = `
+    <div class="text-4xl">💳</div>
+    <h3 class="text-xl font-bold mt-2">Thanh toán đơn ${order.orderId}</h3>
+    <p class="text-sm text-gray-500 mt-1">Quét QR hoặc chuyển khoản đúng nội dung bên dưới</p>
+
+    <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-amber-800">
+      ⏳ Mã thanh toán hết hạn sau <b id="countdown" class="font-mono">59:59</b>
+    </div>
+
+    <img src="${qrUrl}" alt="QR thanh toán" class="mx-auto mt-4 w-60 h-60 object-contain border rounded-lg bg-white">
+
+    <p id="payStatus" class="mt-3 text-sm text-amber-700">⏳ Hệ thống tự xác nhận ngay sau khi bạn chuyển khoản</p>
+
+    <div class="mt-4 bg-gray-50 rounded-xl p-4 text-left text-sm space-y-1">
+      <div class="flex justify-between"><span class="text-gray-500">Ngân hàng</span><b>${BANK.name}</b></div>
+      <div class="flex justify-between"><span class="text-gray-500">Số tài khoản</span><b>${BANK.acc}</b></div>
+      <div class="flex justify-between"><span class="text-gray-500">Chủ tài khoản</span><b>${BANK.holder}</b></div>
+      <div class="flex justify-between"><span class="text-gray-500">Số tiền</span><b class="text-purple-700">${fmt(order.total)}</b></div>
+      <div class="flex justify-between"><span class="text-gray-500">Nội dung CK</span><b class="text-purple-700">${order.transferNote}</b></div>
+    </div>
+
+    <div class="mt-3 text-xs text-gray-500 text-left space-y-1">
+      <p>🔹 Giữ nguyên nội dung chuyển khoản (NDCK)</p>
+      ${days ? `<p>🔹 Hoàn thành dự kiến: <b>${days} ngày</b></p>` : ''}
+      <p>🔹 Sau khi chuyển, hệ thống tự xác nhận trong vài giây</p>
+    </div>
+
+    <button id="cancelBtn" class="mt-5 w-full border border-gray-300 text-gray-600 font-medium py-3 rounded-xl hover:bg-gray-50">Huỷ đơn</button>
+  `;
+
+  const r = $('result');
+  r.innerHTML = html;
+  r.classList.remove('hidden');
+  r.scrollIntoView({behavior:'smooth', block:'start'});
+
+  startCountdown(order);
+  document.getElementById('cancelBtn').addEventListener('click', () => {
+    if (!confirm("Huỷ đơn này?")) return;
+    stopPolling();
+    localStorage.removeItem('vicorp_pending_order');
+    location.reload();
+  });
+
+  // Tự động kiểm tra trạng thái thanh toán (SePay xác nhận)
+  if (order.saved) startPolling(order);
+}
+
+function setStatus(text, cls) {
+  const el = $('payStatus');
+  if (!el) return;
+  el.textContent = text;
+  el.className = "mt-3 text-sm " + (cls || 'text-amber-700');
+}
+
+/* ================= POLL ================= */
+let pollTimer = null;
+function stopPolling() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+
+function startPolling(order) {
+  if (!order.saved) return;
+  stopPolling();
+  const startedAt = Date.now();
+  const check = async () => {
+    if (Date.now() - startedAt > 60 * 60 * 1000) { stopPolling(); return; }
+    try {
+      const r = await fetch(`/api/order-status?code=${encodeURIComponent(order.orderId)}`);
+      if (!r.ok) return;
+      const d = await r.json();
+      if (d.status === 'PAID') {
+        stopPolling();
+        if (countdownTimer) clearInterval(countdownTimer);
+        localStorage.removeItem('vicorp_pending_order');
+        renderFinal(order, true);
+      } else if (d.status === 'REJECTED') {
+        stopPolling();
+        setStatus('❌ Admin chưa thấy giao dịch. Vui lòng kiểm tra lại hoặc liên hệ Zalo 0355448915.', 'text-red-600');
+      }
+    } catch (e) { /* ignore */ }
+  };
+  pollTimer = setInterval(check, 4000);
+  check();
+}
+
+/* ================= FINAL ================= */
+function renderFinal(order, confirmed) {
+  const days = order.is5 ? Math.ceil(order.qty / DAILY_RATE) : null;
+  const html = `
+    <div class="text-4xl">✅</div>
+    <h3 class="text-xl font-bold mt-2">${confirmed ? 'Đã xác nhận thanh toán!' : 'Đã ghi nhận thanh toán!'}</h3>
+    <p class="text-sm text-gray-600 mt-1">Mã đơn: <b>${order.orderId}</b></p>
+    <p class="text-sm text-gray-600">Số tiền: <b>${fmt(order.total)}</b></p>
+    ${days ? `<p class="text-sm text-gray-600">Hoàn thành dự kiến: <b>${days} ngày</b></p>` : ''}
+
+    <div class="mt-4 bg-green-50 border border-green-200 rounded-xl p-4 text-left text-sm text-green-800">
+      <p class="font-semibold">🎉 Đơn hàng của bạn đã được tiếp nhận.</p>
+      <p class="mt-2">${confirmed ? 'Admin đã xác nhận thanh toán và đang xử lý đơn của bạn.' : 'Admin đã được thông báo và sẽ kiểm tra thanh toán.'}</p>
+    </div>
+
+    <div class="mt-4 bg-gray-50 rounded-xl p-4 text-left text-xs text-gray-600 space-y-1">
+      <p class="font-semibold text-gray-700 text-sm mb-1">Hướng dẫn theo dõi đơn</p>
+      <p>🔹 Lưu mã đơn <b>${order.orderId}</b> để tra cứu</p>
+      <p>🔹 Admin sẽ liên hệ qua: ${order.contact}</p>
+      <p>🔹 Bảo hành 30 ngày kể từ ngày đăng</p>
+    </div>
+
+    <div class="mt-4 text-sm text-gray-700">
+      <p class="font-semibold mb-1">Liên hệ hỗ trợ</p>
+      <p>📱 Zalo/Hotline: <b>0355448915</b></p>
+      <p>💬 Whatsapp: <b>+84 355 448 915</b></p>
+    </div>
+
+    <p class="mt-5 text-sm">Cảm ơn bạn đã sử dụng dịch vụ của Vicorp Review! 🌹🌹</p>
+    <button onclick="localStorage.removeItem('vicorp_pending_order');location.reload()" class="mt-5 w-full border-2 border-purple-600 text-purple-700 font-semibold py-3 rounded-xl hover:bg-purple-50">Đặt đơn mới</button>
+  `;
+  const r = $('result');
+  r.innerHTML = html;
+  r.classList.remove('hidden');
+  r.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ================= RESTORE ================= */
+(function restorePending() {
+  try {
+    const raw = localStorage.getItem('vicorp_pending_order');
+    if (!raw) return;
+    const order = JSON.parse(raw);
+    if (Date.now() - order.createdAt > 60 * 60 * 1000) { localStorage.removeItem('vicorp_pending_order'); return; }
+    $('orderForm').classList.add('hidden');
+    renderPayment(order);
+  } catch (e) { /* ignore */ }
+})();
+
+</script>
+</body>
+</html>
