@@ -12,14 +12,18 @@ function is5Star(order) {
   return !!order.is5;
 }
 
-// Thông báo admin cho đơn PayPal (khách nước ngoài, không qua SePay)
-function paypalAdminMessage(order) {
+// Thông báo admin cho MỌI đơn mới (VietQR lẫn PayPal)
+function newOrderAdminMessage(order) {
   const links = Array.isArray(order.links) ? order.links : [];
   const shown = links.slice(0, 10);
-  const usd = Number(order.totalUsd || 0);
+  const isPaypal = order.paymentMethod === 'paypal';
 
   const lines = [];
-  lines.push('🌍 <b>ĐƠN MỚI — PAYPAL (EN)</b>');
+  lines.push(
+    isPaypal
+      ? '🆕 <b>ĐƠN MỚI — PAYPAL (EN)</b>'
+      : `🆕 <b>ĐƠN MỚI${order.lang === 'en' ? ' (EN)' : ''} — VIETQR</b>`
+  );
   lines.push('');
   lines.push(`📋 Mã đơn: <code>${esc(order.orderId)}</code>`);
   lines.push(
@@ -32,13 +36,22 @@ function paypalAdminMessage(order) {
     lines.push('🔗 Links:');
     shown.forEach((l, i) => lines.push(`   ${i + 1}. ${esc(l)}`));
   }
-  lines.push(`💵 Tổng: <b>$${usd.toFixed(2)}</b>`);
+
+  if (isPaypal) {
+    const usd = Number(order.totalUsd || 0);
+    lines.push(`💵 Tổng: <b>$${usd.toFixed(2)}</b>`);
+  } else {
+    lines.push(`💵 Tổng: <b>${Number(order.total || 0).toLocaleString('vi-VN')}₫</b>`);
+  }
+
   lines.push(`👤 Liên hệ: ${esc(order.contact)}`);
   if (order.note) lines.push(`📝 Ghi chú: ${esc(order.note)}`);
   if (order.transferNote) lines.push(`🏷️ Mã tham chiếu: <code>${esc(order.transferNote)}</code>`);
   lines.push('');
   lines.push(
-    '⏳ Kiểm tra hộp thư PayPal: nguyenxuanvi.0403.08@gmail.com — nhận tiền rồi cập nhật Sheet thủ công.'
+    isPaypal
+      ? '⏳ Kiểm tra hộp thư PayPal: nguyenxuanvi.0403.08@gmail.com — nhận tiền rồi cập nhật Sheet thủ công.'
+      : '⏳ Chờ khách chuyển khoản — SePay sẽ tự xác nhận khi tiền về.'
   );
 
   return lines.join('\n');
@@ -65,13 +78,12 @@ module.exports = async function handler(req, res) {
       console.error('create-order sendSheet:', e.message);
     }
 
-    // Đơn PayPal: admin phải biết ngay (không có webhook tự xác nhận)
-    if (data.paymentMethod === 'paypal') {
-      try {
-        await sendTelegram(paypalAdminMessage(data));
-      } catch (e) {
-        console.error('create-order paypal telegram:', e.message);
-      }
+    // Mọi đơn mới đều bắn Telegram cho admin (PayPal không có webhook tự xác nhận;
+    // VietQR để admin biết có khách vào phễu ngay khi khách bấm đặt)
+    try {
+      await sendTelegram(newOrderAdminMessage(data));
+    } catch (e) {
+      console.error('create-order telegram:', e.message);
     }
 
     return res.status(200).json({ orderId: order.orderId, status: 'PENDING' });
