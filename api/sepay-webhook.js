@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { redis, sendTelegram, TG_TOKEN } = require('./_lib');
+const { redis, sendTelegram, sendSheet, TG_TOKEN } = require('./_lib');
 
 const SEPAY_API_KEY = process.env.SEPAY_API_KEY || '';
 const SEPAY_WEBHOOK_SECRET = process.env.SEPAY_WEBHOOK_SECRET || '';
@@ -161,6 +161,13 @@ module.exports = async function handler(req, res) {
     order.paidAmount = amount;
     order.sepayId = id || null;
     await redis('SET', `order:${orderId}`, JSON.stringify(order), 'EX', 7200);
+
+    // Cập nhật Google Sheet — lỗi ở đây không được ảnh hưởng luồng xác nhận
+    try {
+      await sendSheet('paid', order);
+    } catch (e) {
+      console.error('sepay sendSheet:', e.message);
+    }
 
     const enough = amount >= expected;
     const lines = [];

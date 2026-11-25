@@ -16,6 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vicorp Review">
 <meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://vicorp-order.vercel.app/">
 <meta property="og:title" content="Vicorp Review — Đánh giá 5 sao Google, TripAdvisor, Yelp">
 <meta property="og:description" content="Đánh giá 5 sao chuyên nghiệp &amp; xoá đánh giá xấu. Bảo hành 30 ngày. Thanh toán QR — tự động xác nhận trong vài giây.">
@@ -85,6 +86,22 @@
   .spin{animation:spin 1s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
+  /* ===== LANGUAGE SWITCH ===== */
+  .lang-switch{
+    position:fixed;top:12px;right:12px;z-index:70;
+    display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;
+    background:rgba(17,24,39,.55);border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 6px 20px rgba(0,0,0,.18);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .lang-btn{
+    padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;
+    line-height:1;color:rgba(255,255,255,.85);letter-spacing:.02em;
+    transition:background .15s ease,color .15s ease;
+  }
+  .lang-btn:hover{color:#fff;background:rgba(255,255,255,.12)}
+  .lang-btn.lang-active{background:#fff;color:#5b21b6;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+
   /* ===== HERO ===== */
   .hero{
     position:relative;overflow:hidden;color:#fff;
@@ -137,6 +154,12 @@
 </head>
 <body class="bg-gray-50 text-gray-800">
 
+<!-- Language switch -->
+<div class="lang-switch" role="group" aria-label="Language / Ngôn ngữ">
+  <button type="button" class="lang-btn" data-lang-btn="vi">VN</button>
+  <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+</div>
+
 <header class="hero">
   <div class="hero-inner max-w-4xl mx-auto px-4 py-16 md:py-24 text-center">
 
@@ -151,14 +174,14 @@
 
     <!-- badge -->
     <div class="badge-pill mb-5">
-      <span>🛡️</span> Bảo hành 30 ngày · Hoàn tiền nếu bị gỡ
+      <span>🛡️</span><span data-i18n="hero.badge">Bảo hành 30 ngày · Hoàn tiền nếu bị gỡ</span>
     </div>
 
     <!-- title -->
-    <h1 class="hero-title text-4xl md:text-6xl">
+    <h1 class="hero-title text-4xl md:text-6xl" data-i18n-html="hero.title">
       Đánh giá <span class="hero-accent">5 sao</span> chuyên nghiệp
     </h1>
-    <p class="mt-5 text-base md:text-lg opacity-90 max-w-xl mx-auto leading-relaxed">
+    <p class="mt-5 text-base md:text-lg opacity-90 max-w-xl mx-auto leading-relaxed" data-i18n="hero.sub">
       Tăng uy tín doanh nghiệp của bạn trên Google, TripAdvisor &amp; Yelp
       với đánh giá chất lượng, tự nhiên và bền vững.
     </p>
@@ -166,10 +189,10 @@
     <!-- CTA -->
     <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
       <a href="#dat-don" class="cta-primary w-full sm:w-auto px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
-        Đặt đơn ngay <span class="text-lg">→</span>
+        <span data-i18n="hero.cta1">Đặt đơn ngay</span> <span class="text-lg">→</span>
       </a>
       <a href="#dat-don" class="cta-ghost w-full sm:w-auto px-8 py-3.5 rounded-full inline-flex items-center justify-center">
-        Xem bảng giá
+        <span data-i18n="hero.cta2">Xem bảng giá</span>
       </a>
     </div>
 
@@ -178,22 +201,22 @@
       <span class="trust-item"><span>🔵</span> Google</span>
       <span class="trust-item"><span>🟢</span> TripAdvisor</span>
       <span class="trust-item"><span>🔴</span> Yelp</span>
-      <span class="trust-item"><span>⚡</span> Xử lý nhanh 1–2 ngày</span>
+      <span class="trust-item"><span>⚡</span> <span data-i18n="hero.trust.fast">Xử lý nhanh 1–2 ngày</span></span>
     </div>
 
     <!-- stats -->
     <div class="mt-10 grid grid-cols-3 gap-3 max-w-lg mx-auto">
       <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm py-4">
         <div class="text-2xl font-bold">500+</div>
-        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1">Đánh giá</div>
+        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1" data-i18n="stat.reviews">Đánh giá</div>
       </div>
       <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm py-4">
         <div class="text-2xl font-bold">4.9★</div>
-        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1">Hài lòng</div>
+        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1" data-i18n="stat.satisfaction">Hài lòng</div>
       </div>
       <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm py-4">
         <div class="text-2xl font-bold">24/7</div>
-        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1">Hỗ trợ</div>
+        <div class="text-[11px] uppercase tracking-wider opacity-75 mt-1" data-i18n="stat.support">Hỗ trợ</div>
       </div>
     </div>
   </div>
@@ -201,8 +224,8 @@
 
 
 <main id="dat-don" class="max-w-3xl mx-auto px-4 py-10">
-  <h2 class="text-2xl font-bold text-center mb-1">Đặt đơn dịch vụ</h2>
-  <p class="text-center text-gray-500 text-sm mb-8">Chọn dịch vụ → điền thông tin → nhận QR thanh toán</p>
+  <h2 class="text-2xl font-bold text-center mb-1" data-i18n="form.title">Đặt đơn dịch vụ</h2>
+  <p class="text-center text-gray-500 text-sm mb-8" data-i18n="form.sub">Chọn dịch vụ → điền thông tin → nhận QR thanh toán</p>
 
   <form id="orderForm" class="bg-white rounded-2xl shadow-sm p-5 md:p-7 space-y-7" novalidate>
 
@@ -210,18 +233,18 @@
     <section>
       <div class="flex items-center gap-2 mb-3">
         <span class="w-6 h-6 rounded-full gradient-bg text-white text-xs flex items-center justify-center font-bold">1</span>
-        <h3 class="font-semibold">Chọn loại dịch vụ</h3>
+        <h3 class="font-semibold" data-i18n="step.1">Chọn loại dịch vụ</h3>
       </div>
       <div class="grid sm:grid-cols-2 gap-3">
         <button type="button" data-type="5star" class="pick type-card text-left border-2 border-gray-200 rounded-xl p-4 hover:border-purple-300">
           <div class="text-2xl">🌟</div>
-          <div class="font-semibold mt-1">Đánh giá 5 sao</div>
-          <div class="text-xs text-gray-500">Đăng review 5★ cho doanh nghiệp</div>
+          <div class="font-semibold mt-1" data-i18n="type.5.title">Đánh giá 5 sao</div>
+          <div class="text-xs text-gray-500" data-i18n="type.5.desc">Đăng review 5★ cho doanh nghiệp</div>
         </button>
         <button type="button" data-type="badreview" class="pick type-card text-left border-2 border-gray-200 rounded-xl p-4 hover:border-purple-300">
           <div class="text-2xl">🛡️</div>
-          <div class="font-semibold mt-1">Xoá đánh giá xấu</div>
-          <div class="text-xs text-gray-500">Xử lý review tiêu cực</div>
+          <div class="font-semibold mt-1" data-i18n="type.bad.title">Xoá đánh giá xấu</div>
+          <div class="text-xs text-gray-500" data-i18n="type.bad.desc">Xử lý review tiêu cực</div>
         </button>
       </div>
     </section>
@@ -230,7 +253,7 @@
     <section id="stepPlatform" class="hidden">
       <div class="flex items-center gap-2 mb-3">
         <span class="w-6 h-6 rounded-full gradient-bg text-white text-xs flex items-center justify-center font-bold">2</span>
-        <h3 class="font-semibold">Chọn nền tảng</h3>
+        <h3 class="font-semibold" data-i18n="step.2">Chọn nền tảng</h3>
       </div>
       <div id="platformList" class="grid sm:grid-cols-2 gap-3"></div>
     </section>
@@ -239,7 +262,7 @@
     <section id="stepDetails" class="hidden space-y-5">
       <div class="flex items-center gap-2">
         <span class="w-6 h-6 rounded-full gradient-bg text-white text-xs flex items-center justify-center font-bold">3</span>
-        <h3 class="font-semibold">Thông tin đơn hàng</h3>
+        <h3 class="font-semibold" data-i18n="step.3">Thông tin đơn hàng</h3>
       </div>
 
       <!-- HƯỚNG DẪN LẤY LINK -->
@@ -250,7 +273,7 @@
         </div>
         <ol id="guideSteps" class="space-y-2 text-sm text-gray-700 list-none"></ol>
         <div class="mt-3 pt-3 border-t border-purple-200 text-xs text-gray-600">
-          <span class="font-medium">Ví dụ link hợp lệ:</span>
+          <span class="font-medium" data-i18n="form.exampleLabel">Ví dụ link hợp lệ:</span>
           <code id="guideExample" class="block mt-1 break-all text-purple-700 bg-white/70 rounded px-2 py-1"></code>
         </div>
       </div>
@@ -258,60 +281,60 @@
       <!-- 5 sao: 1 link -->
       <div id="field5star" class="hidden space-y-4">
         <div>
-          <label class="block font-medium mb-1">Link doanh nghiệp <span class="text-red-500">*</span></label>
-          <input type="url" id="link5" placeholder="https://..." class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
-          <p class="text-xs text-gray-500 mt-1">Dán link doanh nghiệp — xem hướng dẫn phía trên</p>
+          <label class="block font-medium mb-1"><span data-i18n="form.linkLabel">Link doanh nghiệp</span> <span class="text-red-500">*</span></label>
+          <input type="url" id="link5" placeholder="https://..." data-i18n-placeholder="form.linkPlaceholder" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+          <p class="text-xs text-gray-500 mt-1" data-i18n="form.linkHint">Dán link doanh nghiệp — xem hướng dẫn phía trên</p>
         </div>
         <div>
-          <label class="block font-medium mb-1">Số lượng đánh giá <span class="text-red-500">*</span></label>
+          <label class="block font-medium mb-1"><span data-i18n="form.qtyLabel">Số lượng đánh giá</span> <span class="text-red-500">*</span></label>
           <input type="number" id="quantity" min="5" value="5" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
-          <p class="text-xs text-gray-500 mt-1">Tối thiểu 5 đánh giá</p>
+          <p class="text-xs text-gray-500 mt-1" data-i18n="form.qtyHint">Tối thiểu 5 đánh giá</p>
         </div>
         <div>
-          <label class="block font-medium mb-1">Nội dung đánh giá</label>
+          <label class="block font-medium mb-1" data-i18n="form.contentLabel">Nội dung đánh giá</label>
           <select id="content" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
-            <option value="random">🎲 Random — hệ thống tự sinh nội dung</option>
-            <option value="custom">✏️ Tuỳ chỉnh — gửi nội dung qua admin</option>
+            <option value="random" data-i18n="form.contentRandom">🎲 Random — hệ thống tự sinh nội dung</option>
+            <option value="custom" data-i18n="form.contentCustom">✏️ Tuỳ chỉnh — gửi nội dung qua admin</option>
           </select>
-          <p id="customHint" class="hidden text-xs text-orange-600 mt-1">Sau khi đặt đơn, gửi nội dung bạn muốn cho admin qua Zalo/Telegram.</p>
+          <p id="customHint" class="hidden text-xs text-orange-600 mt-1" data-i18n="form.customHint">Sau khi đặt đơn, gửi nội dung bạn muốn cho admin qua Zalo/Telegram.</p>
         </div>
       </div>
 
       <!-- Bad review: nhiều link -->
       <div id="fieldBad" class="hidden space-y-4">
         <div>
-          <label class="block font-medium mb-1">Link đánh giá xấu <span class="text-red-500">*</span></label>
-          <textarea id="linksBad" rows="5" placeholder="Dán 1 hoặc nhiều link, mỗi link 1 dòng&#10;https://...&#10;https://..." class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
+          <label class="block font-medium mb-1"><span data-i18n="form.badLabel">Link đánh giá xấu</span> <span class="text-red-500">*</span></label>
+          <textarea id="linksBad" rows="5" placeholder="Dán 1 hoặc nhiều link, mỗi link 1 dòng&#10;https://...&#10;https://..." data-i18n-placeholder="form.badPlaceholder" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
           <p id="badCount" class="text-xs text-gray-500 mt-1">Số link hợp lệ: 0</p>
-          <p class="text-xs text-gray-500">Mỗi link 1 dòng — xem hướng dẫn phía trên</p>
+          <p class="text-xs text-gray-500" data-i18n="form.badHint">Mỗi link 1 dòng — xem hướng dẫn phía trên</p>
         </div>
         <div>
-          <label class="block font-medium mb-1">Mức độ ưu tiên</label>
+          <label class="block font-medium mb-1" data-i18n="form.priorityLabel">Mức độ ưu tiên</label>
           <select id="priority" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
-            <option value="normal">🟡 Thường — 1.500.000₫ (4-5 ngày)</option>
-            <option value="urgent">🔴 Khẩn cấp — 2.000.000₫ (1-2 ngày)</option>
+            <option value="normal" data-i18n="form.prioNormal">🟡 Thường — 1.500.000₫ (4-5 ngày)</option>
+            <option value="urgent" data-i18n="form.prioUrgent">🔴 Khẩn cấp — 2.000.000₫ (1-2 ngày)</option>
           </select>
         </div>
       </div>
 
       <!-- Liên hệ -->
       <div>
-        <label class="block font-medium mb-1">Số điện thoại / Zalo / Telegram <span class="text-red-500">*</span></label>
-        <input type="text" id="contact" placeholder="0901234567 hoặc @username" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+        <label class="block font-medium mb-1"><span data-i18n="form.contactLabel">Số điện thoại / Zalo / Telegram</span> <span class="text-red-500">*</span></label>
+        <input type="text" id="contact" placeholder="0901234567 hoặc @username" data-i18n-placeholder="form.contactPlaceholder" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
       </div>
       <div>
-        <label class="block font-medium mb-1">Ghi chú (không bắt buộc)</label>
+        <label class="block font-medium mb-1" data-i18n="form.noteLabel">Ghi chú (không bắt buộc)</label>
         <textarea id="note" rows="2" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
       </div>
     </section>
 
     <!-- TỔNG TIỀN -->
     <div id="totalBox" class="hidden bg-purple-50 border border-purple-200 rounded-xl p-4 flex items-center justify-between">
-      <span class="font-medium text-purple-900">Tổng tiền</span>
+      <span class="font-medium text-purple-900" data-i18n="form.total">Tổng tiền</span>
       <span id="totalAmount" class="text-2xl font-bold text-purple-700">0₫</span>
     </div>
 
-    <button type="submit" id="submitBtn" class="hidden w-full gradient-bg text-white font-bold py-4 rounded-xl hover:opacity-90 transition disabled:opacity-60">
+    <button type="submit" id="submitBtn" class="hidden w-full gradient-bg text-white font-bold py-4 rounded-xl hover:opacity-90 transition disabled:opacity-60" data-i18n="form.submit">
       Gửi đơn hàng
     </button>
 
@@ -324,9 +347,9 @@
 
 <footer class="bg-gray-800 text-white py-8 mt-10">
   <div class="max-w-3xl mx-auto px-4 text-center text-sm space-y-1">
-    <p class="font-semibold mb-2">Liên hệ hỗ trợ</p>
-    <p>📱 Zalo/Hotline: 0355448915</p>
-    <p>💬 Whatsapp: +84 355 448 915</p>
+    <p class="font-semibold mb-2" data-i18n="footer.title">Liên hệ hỗ trợ</p>
+    <p data-i18n="footer.zalo">📱 Zalo/Hotline: 0355448915</p>
+    <p data-i18n="footer.wa">💬 Whatsapp: +84 355 448 915</p>
     <p class="text-gray-400 pt-3">© 2026 Vicorp Review</p>
   </div>
 </footer>
@@ -334,40 +357,370 @@
 <script>
 /* ================= CONFIG ================= */
 const BANK = { code:"970422", name:"MB Bank", acc:"0355448915", holder:"NGUYEN XUAN VI" };
+const PAYPAL_EMAIL = "nguyenxuanvi.0403.08@gmail.com";
 const DAILY_RATE = 3;
+const LANG_KEY = 'vicorp_lang';
+const ORDER_KEY = 'vicorp_pending_order';
 
 const PLATFORMS = {
   "5star": [
-    { id:"google_vn",   label:"Google Việt Nam",   price:50000,  usd:2,  emoji:"🔵" },
-    { id:"google_intl", label:"Google Nước Ngoài", price:200000, usd:8,  emoji:"🔵" },
-    { id:"tripadvisor", label:"TripAdvisor",       price:250000, usd:10, emoji:"🟢" },
-    { id:"yelp",        label:"Yelp",              price:350000, usd:14, emoji:"🔴" },
+    { id:"google_vn",   label:"Google Việt Nam",   labelEn:"Google Vietnam",       price:50000,  usd:2,  emoji:"🔵" },
+    { id:"google_intl", label:"Google Nước Ngoài", labelEn:"Google International", price:200000, usd:8,  emoji:"🔵" },
+    { id:"tripadvisor", label:"TripAdvisor",       labelEn:"TripAdvisor",          price:250000, usd:10, emoji:"🟢" },
+    { id:"yelp",        label:"Yelp",              labelEn:"Yelp",                 price:350000, usd:14, emoji:"🔴" }
   ],
   "badreview": [
-    { id:"google",      label:"Google",      price:1500000, emoji:"🔵" },
-    { id:"tripadvisor", label:"TripAdvisor", price:1500000, emoji:"🟢" },
-    { id:"yelp",        label:"Yelp",        price:1500000, emoji:"🔴" },
+    { id:"google",      label:"Google",      labelEn:"Google",      price:1500000, usd:60, emoji:"🔵" },
+    { id:"tripadvisor", label:"TripAdvisor", labelEn:"TripAdvisor", price:1500000, usd:60, emoji:"🟢" },
+    { id:"yelp",        label:"Yelp",        labelEn:"Yelp",        price:1500000, usd:60, emoji:"🔴" }
   ]
 };
 
 const GUIDES = {
-  "5star": {
-    google_vn: { title:"Cách lấy link Google Việt Nam", steps:["Mở ứng dụng <b>Google Maps</b>","Tìm tên doanh nghiệp của bạn","Bấm vào doanh nghiệp → nút <b>Chia sẻ</b>","Chọn <b>Sao chép liên kết</b>","Dán link vào ô bên dưới"], example:"https://g.page/r/xxxxx  hoặc  https://maps.app.goo.gl/xxxxx" },
-    google_intl: { title:"Cách lấy link Google Nước Ngoài", steps:["Mở <b>Google Maps</b> (bản quốc tế / tiếng Anh)","Tìm doanh nghiệp của bạn","Bấm vào doanh nghiệp → <b>Share</b>","Chọn <b>Copy link</b>","Dán link vào ô bên dưới"], example:"https://goo.gl/maps/xxxxx" },
-    tripadvisor: { title:"Cách lấy link TripAdvisor", steps:["Mở app <b>TripAdvisor</b> hoặc truy cập tripadvisor.com","Tìm trang doanh nghiệp của bạn","Copy URL trên thanh địa chỉ trình duyệt","Dán link vào ô bên dưới"], example:"https://www.tripadvisor.com/Restaurant_Review-..." },
-    yelp: { title:"Cách lấy link Yelp", steps:["Mở app <b>Yelp</b> hoặc truy cập yelp.com","Vào trang doanh nghiệp của bạn","Copy URL trên thanh địa chỉ trình duyệt","Dán link vào ô bên dưới"], example:"https://www.yelp.com/biz/..." }
+  vi: {
+    "5star": {
+      google_vn: { title:"Cách lấy link Google Việt Nam", steps:["Mở ứng dụng <b>Google Maps</b>","Tìm tên doanh nghiệp của bạn","Bấm vào doanh nghiệp → nút <b>Chia sẻ</b>","Chọn <b>Sao chép liên kết</b>","Dán link vào ô bên dưới"], example:"https://g.page/r/xxxxx  hoặc  https://maps.app.goo.gl/xxxxx" },
+      google_intl: { title:"Cách lấy link Google Nước Ngoài", steps:["Mở <b>Google Maps</b> (bản quốc tế / tiếng Anh)","Tìm doanh nghiệp của bạn","Bấm vào doanh nghiệp → <b>Share</b>","Chọn <b>Copy link</b>","Dán link vào ô bên dưới"], example:"https://goo.gl/maps/xxxxx" },
+      tripadvisor: { title:"Cách lấy link TripAdvisor", steps:["Mở app <b>TripAdvisor</b> hoặc truy cập tripadvisor.com","Tìm trang doanh nghiệp của bạn","Copy URL trên thanh địa chỉ trình duyệt","Dán link vào ô bên dưới"], example:"https://www.tripadvisor.com/Restaurant_Review-..." },
+      yelp: { title:"Cách lấy link Yelp", steps:["Mở app <b>Yelp</b> hoặc truy cập yelp.com","Vào trang doanh nghiệp của bạn","Copy URL trên thanh địa chỉ trình duyệt","Dán link vào ô bên dưới"], example:"https://www.yelp.com/biz/..." }
+    },
+    "badreview": {
+      google: { title:"Cách lấy link đánh giá xấu trên Google", steps:["Mở <b>Google Maps</b> → vào doanh nghiệp → tab <b>Đánh giá</b>","Tìm đánh giá xấu cần xoá","Bấm biểu tượng <b>⋮</b> (3 chấm) cạnh đánh giá","Chọn <b>Sao chép liên kết</b>","Dán link bên dưới — mỗi link 1 dòng nếu có nhiều đánh giá"], example:"https://www.google.com/maps/reviews/data=...  hoặc  https://g.page/r/.../review" },
+      tripadvisor: { title:"Cách lấy link đánh giá xấu trên TripAdvisor", steps:["Mở trang doanh nghiệp trên <b>TripAdvisor</b>","Vào mục <b>Reviews / Đánh giá</b>","Tìm đánh giá xấu cần xoá","Bấm <b>Share</b> trên đánh giá đó → Copy link","Dán link bên dưới — mỗi link 1 dòng"], example:"https://www.tripadvisor.com/ShowUserReviews-...#review..." },
+      yelp: { title:"Cách lấy link đánh giá xấu trên Yelp", steps:["Mở trang doanh nghiệp trên <b>Yelp</b>","Vào mục <b>Reviews</b>","Tìm đánh giá xấu cần xoá","Copy URL (có chứa <b>?hrid=</b>)","Dán link bên dưới — mỗi link 1 dòng"], example:"https://www.yelp.com/biz/...?hrid=..." }
+    }
   },
-  "badreview": {
-    google: { title:"Cách lấy link đánh giá xấu trên Google", steps:["Mở <b>Google Maps</b> → vào doanh nghiệp → tab <b>Đánh giá</b>","Tìm đánh giá xấu cần xoá","Bấm biểu tượng <b>⋮</b> (3 chấm) cạnh đánh giá","Chọn <b>Sao chép liên kết</b>","Dán link bên dưới — mỗi link 1 dòng nếu có nhiều đánh giá"], example:"https://www.google.com/maps/reviews/data=...  hoặc  https://g.page/r/.../review" },
-    tripadvisor: { title:"Cách lấy link đánh giá xấu trên TripAdvisor", steps:["Mở trang doanh nghiệp trên <b>TripAdvisor</b>","Vào mục <b>Reviews / Đánh giá</b>","Tìm đánh giá xấu cần xoá","Bấm <b>Share</b> trên đánh giá đó → Copy link","Dán link bên dưới — mỗi link 1 dòng"], example:"https://www.tripadvisor.com/ShowUserReviews-...#review..." },
-    yelp: { title:"Cách lấy link đánh giá xấu trên Yelp", steps:["Mở trang doanh nghiệp trên <b>Yelp</b>","Vào mục <b>Reviews</b>","Tìm đánh giá xấu cần xoá","Copy URL (có chứa <b>?hrid=</b>)","Dán link bên dưới — mỗi link 1 dòng"], example:"https://www.yelp.com/biz/...?hrid=..." }
+  en: {
+    "5star": {
+      google_vn: { title:"How to get your Google Vietnam link", steps:["Open the <b>Google Maps</b> app","Search for your business name","Tap your business → <b>Share</b>","Choose <b>Copy link</b>","Paste the link in the box below"], example:"https://g.page/r/xxxxx  or  https://maps.app.goo.gl/xxxxx" },
+      google_intl: { title:"How to get your Google International link", steps:["Open <b>Google Maps</b> (international / English version)","Search for your business","Tap your business → <b>Share</b>","Choose <b>Copy link</b>","Paste the link in the box below"], example:"https://goo.gl/maps/xxxxx" },
+      tripadvisor: { title:"How to get your TripAdvisor link", steps:["Open the <b>TripAdvisor</b> app or visit tripadvisor.com","Find your business page","Copy the URL from your browser address bar","Paste the link in the box below"], example:"https://www.tripadvisor.com/Restaurant_Review-..." },
+      yelp: { title:"How to get your Yelp link", steps:["Open the <b>Yelp</b> app or visit yelp.com","Go to your business page","Copy the URL from your browser address bar","Paste the link in the box below"], example:"https://www.yelp.com/biz/..." }
+    },
+    "badreview": {
+      google: { title:"How to get a bad Google review link", steps:["Open <b>Google Maps</b> → your business → <b>Reviews</b> tab","Find the review you want removed","Tap the <b>⋮</b> (three dots) next to the review","Choose <b>Copy link</b>","Paste it below — one link per line if there are several reviews"], example:"https://www.google.com/maps/reviews/data=...  or  https://g.page/r/.../review" },
+      tripadvisor: { title:"How to get a bad TripAdvisor review link", steps:["Open your business page on <b>TripAdvisor</b>","Go to <b>Reviews</b>","Find the review you want removed","Tap <b>Share</b> on that review → Copy link","Paste it below — one link per line"], example:"https://www.tripadvisor.com/ShowUserReviews-...#review..." },
+      yelp: { title:"How to get a bad Yelp review link", steps:["Open your business page on <b>Yelp</b>","Go to <b>Reviews</b>","Find the review you want removed","Copy the URL (it contains <b>?hrid=</b>)","Paste it below — one link per line"], example:"https://www.yelp.com/biz/...?hrid=..." }
+    }
+  }
+};
+
+/* ================= I18N ================= */
+const I18N = {
+  vi: {
+    "doc.title": "Vicorp Review — Đánh giá 5 sao Google, TripAdvisor, Yelp | Xoá đánh giá xấu",
+    "hero.badge": "Bảo hành 30 ngày · Hoàn tiền nếu bị gỡ",
+    "hero.title": "Đánh giá <span class=\"hero-accent\">5 sao</span> chuyên nghiệp",
+    "hero.sub": "Tăng uy tín doanh nghiệp của bạn trên Google, TripAdvisor & Yelp với đánh giá chất lượng, tự nhiên và bền vững.",
+    "hero.cta1": "Đặt đơn ngay",
+    "hero.cta2": "Xem bảng giá",
+    "hero.trust.fast": "Xử lý nhanh 1–2 ngày",
+    "stat.reviews": "Đánh giá",
+    "stat.satisfaction": "Hài lòng",
+    "stat.support": "Hỗ trợ",
+
+    "form.title": "Đặt đơn dịch vụ",
+    "form.sub": "Chọn dịch vụ → điền thông tin → nhận QR thanh toán",
+    "step.1": "Chọn loại dịch vụ",
+    "step.2": "Chọn nền tảng",
+    "step.3": "Thông tin đơn hàng",
+    "type.5.title": "Đánh giá 5 sao",
+    "type.5.desc": "Đăng review 5★ cho doanh nghiệp",
+    "type.bad.title": "Xoá đánh giá xấu",
+    "type.bad.desc": "Xử lý review tiêu cực",
+    "form.exampleLabel": "Ví dụ link hợp lệ:",
+    "form.linkLabel": "Link doanh nghiệp",
+    "form.linkPlaceholder": "https://...",
+    "form.linkHint": "Dán link doanh nghiệp — xem hướng dẫn phía trên",
+    "form.qtyLabel": "Số lượng đánh giá",
+    "form.qtyHint": "Tối thiểu 5 đánh giá",
+    "form.contentLabel": "Nội dung đánh giá",
+    "form.contentRandom": "🎲 Random — hệ thống tự sinh nội dung",
+    "form.contentCustom": "✏️ Tuỳ chỉnh — gửi nội dung qua admin",
+    "form.customHint": "Sau khi đặt đơn, gửi nội dung bạn muốn cho admin qua Zalo/Telegram.",
+    "form.badLabel": "Link đánh giá xấu",
+    "form.badPlaceholder": "Dán 1 hoặc nhiều link, mỗi link 1 dòng\nhttps://...\nhttps://...",
+    "form.validLinks": "Số link hợp lệ: {n}",
+    "form.badHint": "Mỗi link 1 dòng — xem hướng dẫn phía trên",
+    "form.priorityLabel": "Mức độ ưu tiên",
+    "form.prioNormal": "🟡 Thường — 1.500.000₫ (4-5 ngày)",
+    "form.prioUrgent": "🔴 Khẩn cấp — 2.000.000₫ (1-2 ngày)",
+    "form.contactLabel": "Số điện thoại / Zalo / Telegram",
+    "form.contactPlaceholder": "0901234567 hoặc @username",
+    "form.noteLabel": "Ghi chú (không bắt buộc)",
+    "form.total": "Tổng tiền",
+    "form.submit": "Gửi đơn hàng",
+    "form.creating": "Đang tạo đơn...",
+    "form.cancel": "Huỷ đơn",
+    "form.cancelConfirm": "Huỷ đơn này?",
+    "form.newOrder": "Đặt đơn mới",
+
+    "err.type": "Vui lòng chọn loại dịch vụ.",
+    "err.platform": "Vui lòng chọn nền tảng.",
+    "err.contact": "Vui lòng nhập số điện thoại / Zalo / Telegram.",
+    "err.link": "Vui lòng nhập link doanh nghiệp.",
+    "err.linkInvalid": "Link không hợp lệ (phải bắt đầu bằng http/https).",
+    "err.linkPlatform": "Link không khớp nền tảng đã chọn. Hãy xem hướng dẫn lấy link phía trên.",
+    "err.min": "Số lượng tối thiểu là 5 đánh giá.",
+    "err.max": "Số lượng tối đa 1000. Liên hệ admin nếu cần nhiều hơn.",
+    "err.badLinks": "Vui lòng dán ít nhất 1 link đánh giá xấu.",
+    "err.badPlatform": "Có link không đúng nền tảng: ",
+
+    "pay.title": "Thanh toán đơn {id}",
+    "pay.sub": "Quét QR hoặc chuyển khoản đúng nội dung bên dưới",
+    "pay.expires": "Mã thanh toán hết hạn sau",
+    "pay.waiting": "⏳ Hệ thống tự xác nhận ngay sau khi bạn chuyển khoản",
+    "pay.expired": "Đã hết hạn",
+    "pay.rejected": "❌ Admin chưa thấy giao dịch. Vui lòng kiểm tra lại hoặc liên hệ Zalo 0355448915.",
+    "pay.bank": "Ngân hàng",
+    "pay.acc": "Số tài khoản",
+    "pay.holder": "Chủ tài khoản",
+    "pay.amount": "Số tiền",
+    "pay.noteLabel": "Nội dung CK",
+    "pay.tip1": "🔹 Giữ nguyên nội dung chuyển khoản (NDCK)",
+    "pay.tip3": "🔹 Sau khi chuyển, hệ thống tự xác nhận trong vài giây",
+    "pay.eta": "🔹 Hoàn thành dự kiến: <b>{days} ngày</b>",
+    "pay.qrAlt": "QR thanh toán",
+    "pay.toPaypal": "Thanh toán bằng PayPal?",
+    "pay.toVietqr": "Chuyển khoản ngân hàng Việt Nam?",
+
+    "pp.sub": "Thanh toán qua PayPal (Friends & Family) — dành cho khách nước ngoài",
+    "pp.emailLabel": "Email PayPal",
+    "pp.copy": "Sao chép email",
+    "pp.copied": "Đã sao chép",
+    "pp.amount": "Số tiền",
+    "pp.reference": "Mã tham chiếu",
+    "pp.instr": "Gửi tiền qua PayPal (Friends & Family) tới email phía trên. Ghi mã đơn {orderId} vào phần nội dung. Chúng tôi sẽ kiểm tra và xác nhận qua thông tin liên hệ của bạn trong vài giờ.",
+    "pp.waiting": "Đang chờ xác nhận...",
+    "pp.eta": "🔹 Hoàn thành dự kiến: <b>{days} ngày</b>",
+
+    "fin.confirmed": "Đã xác nhận thanh toán!",
+    "fin.recorded": "Đã ghi nhận thanh toán!",
+    "fin.orderCode": "Mã đơn:",
+    "fin.amount": "Số tiền:",
+    "fin.eta": "Hoàn thành dự kiến: <b>{days} ngày</b>",
+    "fin.received": "🎉 Đơn hàng của bạn đã được tiếp nhận.",
+    "fin.confirmedBody": "Admin đã xác nhận thanh toán và đang xử lý đơn của bạn.",
+    "fin.recordedBody": "Admin đã được thông báo và sẽ kiểm tra thanh toán.",
+    "fin.tracking": "Hướng dẫn theo dõi đơn",
+    "fin.save": "🔹 Lưu mã đơn <b>{id}</b> để tra cứu",
+    "fin.contact": "🔹 Admin sẽ liên hệ qua: {contact}",
+    "fin.paypalContact": "🔹 Admin sẽ liên hệ với bạn qua {contact}",
+    "fin.warranty": "🔹 Bảo hành 30 ngày kể từ ngày đăng",
+    "fin.support": "Liên hệ hỗ trợ",
+    "fin.thanks": "Cảm ơn bạn đã sử dụng dịch vụ của Vicorp Review! 🌹🌹",
+
+    "footer.title": "Liên hệ hỗ trợ",
+    "footer.zalo": "📱 Zalo/Hotline: 0355448915",
+    "footer.wa": "💬 Whatsapp: +84 355 448 915"
+  },
+
+  en: {
+    "doc.title": "Vicorp Review — Professional 5-Star Reviews | Google, TripAdvisor, Yelp",
+    "hero.badge": "30-day warranty · Money back if removed",
+    "hero.title": "Professional <span class=\"hero-accent\">5-Star</span> Reviews",
+    "hero.sub": "Boost your business reputation on Google, TripAdvisor & Yelp with quality, natural, sustainable reviews.",
+    "hero.cta1": "Order now",
+    "hero.cta2": "See pricing",
+    "hero.trust.fast": "1–2 day turnaround",
+    "stat.reviews": "Reviews",
+    "stat.satisfaction": "Satisfaction",
+    "stat.support": "Support",
+
+    "form.title": "Place your order",
+    "form.sub": "Choose a service → fill in your details → get your payment QR",
+    "step.1": "Choose a service",
+    "step.2": "Choose a platform",
+    "step.3": "Order details",
+    "type.5.title": "5-star reviews",
+    "type.5.desc": "Post 5★ reviews for your business",
+    "type.bad.title": "Remove bad reviews",
+    "type.bad.desc": "Handle negative reviews",
+    "form.exampleLabel": "Valid link example:",
+    "form.linkLabel": "Business link",
+    "form.linkPlaceholder": "https://...",
+    "form.linkHint": "Paste your business link — see the guide above",
+    "form.qtyLabel": "Number of reviews",
+    "form.qtyHint": "Minimum 5 reviews",
+    "form.contentLabel": "Review content",
+    "form.contentRandom": "🎲 Random — content generated automatically",
+    "form.contentCustom": "✏️ Custom — send your content to the admin",
+    "form.customHint": "After ordering, send your preferred content to the admin via Zalo/Telegram.",
+    "form.badLabel": "Bad review links",
+    "form.badPlaceholder": "Paste one or more links, one per line\nhttps://...\nhttps://...",
+    "form.validLinks": "Valid links: {n}",
+    "form.badHint": "One link per line — see the guide above",
+    "form.priorityLabel": "Priority",
+    "form.prioNormal": "🟡 Standard — $60 (4-5 days)",
+    "form.prioUrgent": "🔴 Urgent — $80 (1-2 days)",
+    "form.contactLabel": "Phone / Zalo / Telegram",
+    "form.contactPlaceholder": "0901234567 or @username",
+    "form.noteLabel": "Note (optional)",
+    "form.total": "Total",
+    "form.submit": "Place order",
+    "form.creating": "Creating order...",
+    "form.cancel": "Cancel order",
+    "form.cancelConfirm": "Cancel this order?",
+    "form.newOrder": "Place a new order",
+
+    "err.type": "Please choose a service type.",
+    "err.platform": "Please choose a platform.",
+    "err.contact": "Please enter your phone / Zalo / Telegram.",
+    "err.link": "Please enter your business link.",
+    "err.linkInvalid": "Invalid link (it must start with http/https).",
+    "err.linkPlatform": "The link does not match the selected platform. Please check the guide above.",
+    "err.min": "The minimum is 5 reviews.",
+    "err.max": "The maximum is 1000. Contact the admin if you need more.",
+    "err.badLinks": "Please paste at least 1 bad review link.",
+    "err.badPlatform": "A link does not match the platform: ",
+
+    "pay.title": "Payment for order {id}",
+    "pay.sub": "Scan the QR or transfer with the exact note below",
+    "pay.expires": "Payment code expires in",
+    "pay.waiting": "⏳ Confirmation is automatic once your transfer arrives",
+    "pay.expired": "Expired",
+    "pay.rejected": "❌ We have not found your transaction yet. Please check again or contact Zalo 0355448915.",
+    "pay.bank": "Bank",
+    "pay.acc": "Account number",
+    "pay.holder": "Account holder",
+    "pay.amount": "Amount",
+    "pay.noteLabel": "Transfer note",
+    "pay.tip1": "🔹 Keep the transfer note exactly as shown",
+    "pay.tip3": "🔹 Your payment is confirmed automatically within seconds",
+    "pay.eta": "🔹 Estimated completion: <b>{days} days</b>",
+    "pay.qrAlt": "Payment QR",
+    "pay.toPaypal": "Pay via PayPal?",
+    "pay.toVietqr": "Pay via Vietnamese bank transfer?",
+
+    "pp.sub": "Pay with PayPal (Friends & Family) — for international customers",
+    "pp.emailLabel": "PayPal email",
+    "pp.copy": "Copy email",
+    "pp.copied": "Copied",
+    "pp.amount": "Amount",
+    "pp.reference": "Reference code",
+    "pp.instr": "Send via PayPal (Friends & Family) to the email above. Include your order code {orderId} in the note. We'll verify and confirm via your contact within a few hours.",
+    "pp.waiting": "Waiting for confirmation...",
+    "pp.eta": "🔹 Estimated completion: <b>{days} days</b>",
+
+    "fin.confirmed": "Payment confirmed!",
+    "fin.recorded": "Payment received!",
+    "fin.orderCode": "Order code:",
+    "fin.amount": "Amount:",
+    "fin.eta": "Estimated completion: <b>{days} days</b>",
+    "fin.received": "🎉 Your order has been received.",
+    "fin.confirmedBody": "The admin has confirmed your payment and is processing your order.",
+    "fin.recordedBody": "The admin has been notified and will verify the payment.",
+    "fin.tracking": "How to track your order",
+    "fin.save": "🔹 Save your order code <b>{id}</b> for reference",
+    "fin.contact": "🔹 The admin will contact you at: {contact}",
+    "fin.paypalContact": "🔹 Admin will contact you at {contact}",
+    "fin.warranty": "🔹 30-day warranty from the posting date",
+    "fin.support": "Support",
+    "fin.thanks": "Thank you for choosing Vicorp Review! 🌹🌹",
+
+    "footer.title": "Support",
+    "footer.zalo": "📱 Zalo/Hotline: 0355448915",
+    "footer.wa": "💬 Whatsapp: +84 355 448 915"
   }
 };
 
 /* ================= STATE ================= */
 let state = { type:null, platform:null };
+let currentOrder = null;   // order currently displayed (payment or final screen)
+let finalShown = false;
+let lastConfirmed = false;
+
 const $ = id => document.getElementById(id);
-const fmt = n => Number(n).toLocaleString('vi-VN') + "₫";
+
+/* ================= LANG ================= */
+function detectLang() {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'vi' || saved === 'en') return saved;
+  } catch (e) { /* ignore */ }
+  return (navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en';
+}
+let LANG = detectLang();
+
+function t(key, vars) {
+  const dict = I18N[LANG] || I18N.vi;
+  let s = dict[key];
+  if (s === undefined) s = I18N.vi[key];
+  if (s === undefined) return key;
+  if (vars) {
+    Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+  }
+  return s;
+}
+
+/* ================= MONEY ================= */
+const fmtVnd = n => Number(n).toLocaleString('vi-VN') + "₫";
+const fmtUsd = n => "$" + Number(n);
+
+function usdFrom(order) {
+  const qty = Number(order.qty) || 1;
+  if (order.is5) {
+    const hit = (PLATFORMS["5star"] || []).find(x => x.id === (order.platform && order.platform.id));
+    return (hit ? hit.usd : 0) * Math.max(qty, 5);
+  }
+  const unit = order.priority === 'urgent' ? 80 : 60;
+  return unit * Math.max(qty, 1);
+}
+
+function orderMoney(order) {
+  if (order.currency === 'USD') {
+    const v = (typeof order.totalUsd === 'number' && order.totalUsd > 0) ? order.totalUsd : usdFrom(order);
+    return fmtUsd(v);
+  }
+  return fmtVnd(order.total);
+}
+
+function persistOrder(order) {
+  if (!order) return;
+  try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) { /* ignore */ }
+}
+
+/* ================= I18N APPLY ================= */
+function applyI18n() {
+  document.documentElement.lang = LANG;
+  if (I18N[LANG] && I18N[LANG]["doc.title"]) document.title = t('doc.title');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+  });
+
+  document.querySelectorAll('[data-lang-btn]').forEach(b => {
+    const on = b.getAttribute('data-lang-btn') === LANG;
+    b.classList.toggle('lang-active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  if (state.type) renderPlatforms();
+  if (state.platform) refreshGuide();
+  updateBadCount();
+}
+
+function setLang(lang) {
+  LANG = (lang === 'en') ? 'en' : 'vi';
+  try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { /* ignore */ }
+
+  applyI18n();
+
+  if (currentOrder) {
+    if (finalShown) renderFinal(currentOrder, lastConfirmed, { scroll:false });
+    else renderPayment(currentOrder, { scroll:false });
+  }
+}
+
+document.querySelectorAll('[data-lang-btn]').forEach(b => {
+  b.addEventListener('click', () => setLang(b.getAttribute('data-lang-btn')));
+});
 
 /* ================= STEP 1 ================= */
 document.querySelectorAll('.type-card').forEach(btn => {
@@ -389,13 +742,19 @@ document.querySelectorAll('.type-card').forEach(btn => {
 /* ================= STEP 2 ================= */
 function renderPlatforms() {
   const list = $('platformList');
+  if (!list || !state.type) return;
   list.innerHTML = "";
   PLATFORMS[state.type].forEach(p => {
-    const priceTxt = state.type === "5star" ? `${fmt(p.price)} / ${p.usd}$` : fmt(p.price);
+    const is5 = state.type === "5star";
+    const priceTxt = (LANG === 'en')
+      ? (is5 ? `$${p.usd} / review` : `$${p.usd} / link`)
+      : (is5 ? `${fmtVnd(p.price)} / ${p.usd}$` : fmtVnd(p.price));
+    const label = (LANG === 'en') ? (p.labelEn || p.label) : p.label;
     const b = document.createElement('button');
     b.type = "button";
     b.className = "pick border-2 border-gray-200 rounded-xl p-4 text-left hover:border-purple-300";
-    b.innerHTML = `<div class="text-xl">${p.emoji} <span class="font-semibold">${p.label}</span></div>
+    if (state.platform && state.platform.id === p.id) b.classList.add('active');
+    b.innerHTML = `<div class="text-xl">${p.emoji} <span class="font-semibold">${label}</span></div>
                    <div class="text-sm text-purple-700 font-semibold mt-1">${priceTxt}</div>`;
     b.onclick = () => {
       document.querySelectorAll('#platformList .pick').forEach(x => x.classList.remove('active'));
@@ -408,6 +767,20 @@ function renderPlatforms() {
   });
 }
 
+/* ================= GUIDE ================= */
+function refreshGuide() {
+  if (!state.type || !state.platform) { $('guideCard').classList.add('hidden'); return; }
+  const byLang = GUIDES[LANG] || GUIDES.vi;
+  const guide = (byLang[state.type] || {})[state.platform.id];
+  if (!guide) { $('guideCard').classList.add('hidden'); return; }
+  $('guideCard').classList.remove('hidden');
+  $('guideTitle').textContent = guide.title;
+  $('guideSteps').innerHTML = guide.steps
+    .map((s, i) => `<li class="flex gap-2"><span class="shrink-0 w-5 h-5 rounded-full bg-purple-600 text-white text-[11px] font-bold flex items-center justify-center mt-0.5">${i+1}</span><span>${s}</span></li>`)
+    .join("");
+  $('guideExample').textContent = guide.example;
+}
+
 /* ================= STEP 3 ================= */
 function showDetails() {
   $('stepDetails').classList.remove('hidden');
@@ -418,17 +791,7 @@ function showDetails() {
   $('field5star').classList.toggle('hidden', !is5);
   $('fieldBad').classList.toggle('hidden', is5);
 
-  const guide = (GUIDES[state.type] || {})[state.platform.id];
-  if (guide) {
-    $('guideCard').classList.remove('hidden');
-    $('guideTitle').textContent = guide.title;
-    $('guideSteps').innerHTML = guide.steps
-      .map((s, i) => `<li class="flex gap-2"><span class="shrink-0 w-5 h-5 rounded-full bg-purple-600 text-white text-[11px] font-bold flex items-center justify-center mt-0.5">${i+1}</span><span>${s}</span></li>`)
-      .join("");
-    $('guideExample').textContent = guide.example;
-  } else {
-    $('guideCard').classList.add('hidden');
-  }
+  refreshGuide();
   if (!is5) updateBadCount();
   updateTotal();
 }
@@ -439,11 +802,12 @@ function validLinks() {
 }
 function updateBadCount() {
   const n = validLinks().length;
-  $('badCount').textContent = `Số link hợp lệ: ${n}`;
-  $('badCount').className = "text-xs mt-1 " + (n > 0 ? "text-green-600" : "text-gray-500");
+  const el = $('badCount');
+  if (!el) return;
+  el.textContent = t('form.validLinks', { n });
+  el.className = "text-xs mt-1 " + (n > 0 ? "text-green-600" : "text-gray-500");
   updateTotal();
 }
-$('linksBad').addEventListener('input', updateBadCount);
 
 function computeTotal() {
   if (!state.platform) return 0;
@@ -454,12 +818,20 @@ function computeTotal() {
   const unit = $('priority').value === 'urgent' ? 2000000 : 1500000;
   return unit * Math.max(validLinks().length, 1);
 }
-function updateTotal() { $('totalAmount').textContent = fmt(computeTotal()); }
-$('quantity').addEventListener('input', updateTotal);
-$('priority').addEventListener('change', updateTotal);
-$('content').addEventListener('change', () => {
-  $('customHint').classList.toggle('hidden', $('content').value !== 'custom');
-});
+function computeTotalUsd() {
+  if (!state.platform) return 0;
+  if (state.type === "5star") {
+    const q = parseInt($('quantity').value) || 0;
+    return (state.platform.usd || 0) * Math.max(q, 5);
+  }
+  const unit = $('priority').value === 'urgent' ? 80 : 60;
+  return unit * Math.max(validLinks().length, 1);
+}
+function updateTotal() {
+  const el = $('totalAmount');
+  if (!el) return;
+  el.textContent = (LANG === 'en') ? fmtUsd(computeTotalUsd()) : fmtVnd(computeTotal());
+}
 
 /* ================= VALIDATION ================= */
 function validateUrlForPlatform(url, platformId) {
@@ -481,30 +853,30 @@ function clearError(){ $('formError').classList.add('hidden'); }
 
 /* ================= BUILD ORDER ================= */
 function buildOrder() {
-  if (!state.type)  { showError("Vui lòng chọn loại dịch vụ."); return null; }
-  if (!state.platform) { showError("Vui lòng chọn nền tảng."); return null; }
+  if (!state.type)  { showError(t('err.type')); return null; }
+  if (!state.platform) { showError(t('err.platform')); return null; }
 
   const contact = $('contact').value.trim();
-  if (!contact) { showError("Vui lòng nhập số điện thoại / Zalo / Telegram."); return null; }
+  if (!contact) { showError(t('err.contact')); return null; }
 
   const is5 = state.type === "5star";
   let links = [], qty = 1, content = "-", priority = "-";
 
   if (is5) {
     const link = $('link5').value.trim();
-    if (!link) { showError("Vui lòng nhập link doanh nghiệp."); return null; }
-    if (!/^https?:\/\/\S+$/.test(link)) { showError("Link không hợp lệ (phải bắt đầu bằng http/https)."); return null; }
-    if (!validateUrlForPlatform(link, state.platform.id)) { showError("Link không khớp nền tảng đã chọn. Hãy xem hướng dẫn lấy link phía trên."); return null; }
+    if (!link) { showError(t('err.link')); return null; }
+    if (!/^https?:\/\/\S+$/.test(link)) { showError(t('err.linkInvalid')); return null; }
+    if (!validateUrlForPlatform(link, state.platform.id)) { showError(t('err.linkPlatform')); return null; }
     qty = parseInt($('quantity').value) || 0;
-    if (qty < 5) { showError("Số lượng tối thiểu là 5 đánh giá."); return null; }
-    if (qty > 1000) { showError("Số lượng tối đa 1000. Liên hệ admin nếu cần nhiều hơn."); return null; }
+    if (qty < 5) { showError(t('err.min')); return null; }
+    if (qty > 1000) { showError(t('err.max')); return null; }
     content = $('content').value;
     links = [link];
   } else {
     links = validLinks();
-    if (links.length === 0) { showError("Vui lòng dán ít nhất 1 link đánh giá xấu."); return null; }
+    if (links.length === 0) { showError(t('err.badLinks')); return null; }
     const bad = links.find(l => !validateUrlForPlatform(l, state.platform.id));
-    if (bad) { showError("Có link không đúng nền tảng: " + bad); return null; }
+    if (bad) { showError(t('err.badPlatform') + bad); return null; }
     qty = links.length;
     priority = $('priority').value;
   }
@@ -512,16 +884,27 @@ function buildOrder() {
   const now = new Date();
   const dateStr = now.toISOString().slice(0,10).replace(/-/g,'');
   const rnd = Math.random().toString(36).substring(2,6).toUpperCase();
+  const lang = LANG;
+  const paymentMethod = (lang === 'en') ? 'paypal' : 'vietqr';
 
-  return {
+  const order = {
     orderId: `WEB-${dateStr}-${rnd}`,
     transferNote: `YF${rnd}`,
     total: computeTotal(), qty, is5, content, priority, links,
     contact, note: $('note').value.trim(),
     type: state.type,
-    platform: { id: state.platform.id, label: state.platform.label, emoji: state.platform.emoji },
-    createdAt: Date.now()
+    platform: {
+      id: state.platform.id,
+      label: (lang === 'en') ? (state.platform.labelEn || state.platform.label) : state.platform.label,
+      emoji: state.platform.emoji
+    },
+    createdAt: Date.now(),
+    lang: lang,
+    paymentMethod: paymentMethod,
+    currency: (lang === 'en') ? 'USD' : 'VND'
   };
+  if (lang === 'en') order.totalUsd = computeTotalUsd();
+  return order;
 }
 
 /* ================= SUBMIT ================= */
@@ -534,8 +917,7 @@ $('orderForm').addEventListener('submit', async (e) => {
 
   const btn = $('submitBtn');
   btn.disabled = true;
-  const oldLabel = btn.textContent;
-  btn.innerHTML = '<span class="inline-block spin">⏳</span> Đang tạo đơn...';
+  btn.innerHTML = `<span class="inline-block spin">⏳</span> ${t('form.creating')}`;
 
   let saved = false;
   try {
@@ -546,11 +928,12 @@ $('orderForm').addEventListener('submit', async (e) => {
   } catch (err) { saved = false; }
 
   order.saved = saved;
-  localStorage.setItem('vicorp_pending_order', JSON.stringify(order));
+  persistOrder(order);
   $('orderForm').classList.add('hidden');
   renderPayment(order);
 
-  btn.disabled = false; btn.textContent = oldLabel;
+  btn.disabled = false;
+  btn.textContent = t('form.submit');
 });
 
 /* ================= COUNTDOWN ================= */
@@ -560,9 +943,15 @@ function startCountdown(order) {
   const end = order.createdAt + 60 * 60 * 1000;
   const tick = () => {
     const el = $('countdown');
-    if (!el) { clearInterval(countdownTimer); return; }
+    if (!el) { clearInterval(countdownTimer); countdownTimer = null; return; }
     const left = end - Date.now();
-    if (left <= 0) { el.textContent = "Đã hết hạn"; el.classList.add('text-red-600'); clearInterval(countdownTimer); return; }
+    if (left <= 0) {
+      el.textContent = t('pay.expired');
+      el.classList.add('text-red-600');
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+      return;
+    }
     const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
     el.textContent = `${m}:${String(s).padStart(2,'0')}`;
   };
@@ -570,55 +959,146 @@ function startCountdown(order) {
   countdownTimer = setInterval(tick, 1000);
 }
 
+/* ================= COPY ================= */
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+  document.body.removeChild(ta);
+}
+function copyText(text, btn) {
+  const done = () => {
+    btn.textContent = '✅ ' + t('pp.copied');
+    setTimeout(() => { if (btn) btn.textContent = '📋 ' + t('pp.copy'); }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
 /* ================= PAYMENT SCREEN ================= */
-function renderPayment(order) {
-  const qrUrl = `https://img.vietqr.io/image/${BANK.code}-${BANK.acc}-compact.png?amount=${order.total}&addInfo=${encodeURIComponent(order.transferNote)}&accountName=${encodeURIComponent(BANK.holder)}`;
+function renderPayment(order, opts) {
+  opts = opts || {};
+  currentOrder = order;
+  finalShown = false;
+
   const days = order.is5 ? Math.ceil(order.qty / DAILY_RATE) : null;
+  const method = order.paymentMethod || ((LANG === 'en') ? 'paypal' : 'vietqr');
+  const switchTarget = (method === 'paypal') ? 'vietqr' : 'paypal';
+  const switchLabel = (method === 'paypal') ? t('pay.toVietqr') : t('pay.toPaypal');
+  const switchBtn = `<button type="button" id="switchMethod" class="mt-4 text-sm text-purple-700 underline underline-offset-2 hover:text-purple-900">${switchLabel}</button>`;
+  const cancelBtn = `<button id="cancelBtn" class="mt-4 w-full border border-gray-300 text-gray-600 font-medium py-3 rounded-xl hover:bg-gray-50">${t('form.cancel')}</button>`;
 
-  const html = `
-    <div class="text-4xl">💳</div>
-    <h3 class="text-xl font-bold mt-2">Thanh toán đơn ${order.orderId}</h3>
-    <p class="text-sm text-gray-500 mt-1">Quét QR hoặc chuyển khoản đúng nội dung bên dưới</p>
+  let html = '';
 
-    <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-amber-800">
-      ⏳ Mã thanh toán hết hạn sau <b id="countdown" class="font-mono">59:59</b>
-    </div>
+  if (method === 'paypal') {
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
 
-    <img src="${qrUrl}" alt="QR thanh toán" class="mx-auto mt-4 w-60 h-60 object-contain border rounded-lg bg-white">
+    html = `
+      <div class="text-4xl">💳</div>
+      <h3 class="text-xl font-bold mt-2">${t('pay.title', { id: order.orderId })}</h3>
+      <p class="text-sm text-gray-500 mt-1">${t('pp.sub')}</p>
 
-    <p id="payStatus" class="mt-3 text-sm text-amber-700">⏳ Hệ thống tự xác nhận ngay sau khi bạn chuyển khoản</p>
+      <div class="mt-4 bg-purple-50 border border-purple-200 rounded-xl p-4 text-left">
+        <p class="text-[11px] uppercase tracking-wider text-purple-700 font-semibold">${t('pp.emailLabel')}</p>
+        <p class="mt-1 font-mono text-sm break-all text-purple-900">${PAYPAL_EMAIL}</p>
+        <button type="button" id="copyEmailBtn" class="mt-2 w-full border border-purple-300 text-purple-700 font-semibold py-2 rounded-lg hover:bg-purple-100 text-sm">📋 ${t('pp.copy')}</button>
+      </div>
 
-    <div class="mt-4 bg-gray-50 rounded-xl p-4 text-left text-sm space-y-1">
-      <div class="flex justify-between"><span class="text-gray-500">Ngân hàng</span><b>${BANK.name}</b></div>
-      <div class="flex justify-between"><span class="text-gray-500">Số tài khoản</span><b>${BANK.acc}</b></div>
-      <div class="flex justify-between"><span class="text-gray-500">Chủ tài khoản</span><b>${BANK.holder}</b></div>
-      <div class="flex justify-between"><span class="text-gray-500">Số tiền</span><b class="text-purple-700">${fmt(order.total)}</b></div>
-      <div class="flex justify-between"><span class="text-gray-500">Nội dung CK</span><b class="text-purple-700">${order.transferNote}</b></div>
-    </div>
+      <div class="mt-3 bg-gray-50 rounded-xl p-4 text-left text-sm space-y-1">
+        <div class="flex justify-between"><span class="text-gray-500">${t('pp.amount')}</span><b class="text-purple-700">${orderMoney(order)}</b></div>
+        <div class="flex justify-between"><span class="text-gray-500">${t('pp.reference')}</span><b class="text-purple-700">${order.transferNote}</b></div>
+      </div>
 
-    <div class="mt-3 text-xs text-gray-500 text-left space-y-1">
-      <p>🔹 Giữ nguyên nội dung chuyển khoản (NDCK)</p>
-      ${days ? `<p>🔹 Hoàn thành dự kiến: <b>${days} ngày</b></p>` : ''}
-      <p>🔹 Sau khi chuyển, hệ thống tự xác nhận trong vài giây</p>
-    </div>
+      <p class="mt-3 text-xs text-gray-600 text-left leading-relaxed">${t('pp.instr', { orderId: order.orderId })}</p>
 
-    <button id="cancelBtn" class="mt-5 w-full border border-gray-300 text-gray-600 font-medium py-3 rounded-xl hover:bg-gray-50">Huỷ đơn</button>
-  `;
+      <div class="mt-3 text-xs text-gray-500 text-left space-y-1">
+        ${days ? `<p>${t('pp.eta', { days })}</p>` : ''}
+      </div>
+
+      <p id="payStatus" class="mt-3 text-sm text-amber-700">⏳ ${t('pp.waiting')}</p>
+
+      ${switchBtn}
+      ${cancelBtn}
+    `;
+  } else {
+    const qrUrl = `https://img.vietqr.io/image/${BANK.code}-${BANK.acc}-compact.png?amount=${order.total}&addInfo=${encodeURIComponent(order.transferNote)}&accountName=${encodeURIComponent(BANK.holder)}`;
+
+    html = `
+      <div class="text-4xl">💳</div>
+      <h3 class="text-xl font-bold mt-2">${t('pay.title', { id: order.orderId })}</h3>
+      <p class="text-sm text-gray-500 mt-1">${t('pay.sub')}</p>
+
+      <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-amber-800">
+        ⏳ ${t('pay.expires')} <b id="countdown" class="font-mono">59:59</b>
+      </div>
+
+      <img src="${qrUrl}" alt="${t('pay.qrAlt')}" class="mx-auto mt-4 w-60 h-60 object-contain border rounded-lg bg-white">
+
+      <p id="payStatus" class="mt-3 text-sm text-amber-700">${t('pay.waiting')}</p>
+
+      <div class="mt-4 bg-gray-50 rounded-xl p-4 text-left text-sm space-y-1">
+        <div class="flex justify-between"><span class="text-gray-500">${t('pay.bank')}</span><b>${BANK.name}</b></div>
+        <div class="flex justify-between"><span class="text-gray-500">${t('pay.acc')}</span><b>${BANK.acc}</b></div>
+        <div class="flex justify-between"><span class="text-gray-500">${t('pay.holder')}</span><b>${BANK.holder}</b></div>
+        <div class="flex justify-between"><span class="text-gray-500">${t('pay.amount')}</span><b class="text-purple-700">${orderMoney(order)}</b></div>
+        <div class="flex justify-between"><span class="text-gray-500">${t('pay.noteLabel')}</span><b class="text-purple-700">${order.transferNote}</b></div>
+      </div>
+
+      <div class="mt-3 text-xs text-gray-500 text-left space-y-1">
+        <p>${t('pay.tip1')}</p>
+        ${days ? `<p>${t('pay.eta', { days })}</p>` : ''}
+        <p>${t('pay.tip3')}</p>
+      </div>
+
+      ${switchBtn}
+      ${cancelBtn}
+    `;
+  }
 
   const r = $('result');
   r.innerHTML = html;
   r.classList.remove('hidden');
-  r.scrollIntoView({behavior:'smooth', block:'start'});
+  if (opts.scroll !== false) r.scrollIntoView({behavior:'smooth', block:'start'});
 
-  startCountdown(order);
+  if (method === 'paypal') {
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if (copyBtn) copyBtn.addEventListener('click', () => copyText(PAYPAL_EMAIL, copyBtn));
+  } else {
+    startCountdown(order);
+  }
+
+  const sw = document.getElementById('switchMethod');
+  if (sw) {
+    sw.addEventListener('click', () => {
+      order.paymentMethod = switchTarget;
+      if (switchTarget === 'paypal') {
+        if (typeof order.totalUsd !== 'number' || !order.totalUsd) order.totalUsd = usdFrom(order);
+        order.currency = 'USD';
+      } else {
+        order.currency = 'VND';
+      }
+      persistOrder(order);
+      renderPayment(order, { scroll:false });
+    });
+  }
+
   document.getElementById('cancelBtn').addEventListener('click', () => {
-    if (!confirm("Huỷ đơn này?")) return;
+    if (!confirm(t('form.cancelConfirm'))) return;
     stopPolling();
-    localStorage.removeItem('vicorp_pending_order');
+    localStorage.removeItem(ORDER_KEY);
     location.reload();
   });
 
-  // Tự động kiểm tra trạng thái thanh toán (SePay xác nhận)
+  // Tự động kiểm tra trạng thái thanh toán (SePay xác nhận / admin xác nhận PayPal)
   if (order.saved) startPolling(order);
 }
 
@@ -645,12 +1125,12 @@ function startPolling(order) {
       const d = await r.json();
       if (d.status === 'PAID') {
         stopPolling();
-        if (countdownTimer) clearInterval(countdownTimer);
-        localStorage.removeItem('vicorp_pending_order');
+        if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+        localStorage.removeItem(ORDER_KEY);
         renderFinal(order, true);
       } else if (d.status === 'REJECTED') {
         stopPolling();
-        setStatus('❌ Admin chưa thấy giao dịch. Vui lòng kiểm tra lại hoặc liên hệ Zalo 0355448915.', 'text-red-600');
+        setStatus(t('pay.rejected'), 'text-red-600');
       }
     } catch (e) { /* ignore */ }
   };
@@ -659,53 +1139,76 @@ function startPolling(order) {
 }
 
 /* ================= FINAL ================= */
-function renderFinal(order, confirmed) {
+function renderFinal(order, confirmed, opts) {
+  opts = opts || {};
+  currentOrder = order;
+  finalShown = true;
+  lastConfirmed = !!confirmed;
+
   const days = order.is5 ? Math.ceil(order.qty / DAILY_RATE) : null;
   const html = `
     <div class="text-4xl">✅</div>
-    <h3 class="text-xl font-bold mt-2">${confirmed ? 'Đã xác nhận thanh toán!' : 'Đã ghi nhận thanh toán!'}</h3>
-    <p class="text-sm text-gray-600 mt-1">Mã đơn: <b>${order.orderId}</b></p>
-    <p class="text-sm text-gray-600">Số tiền: <b>${fmt(order.total)}</b></p>
-    ${days ? `<p class="text-sm text-gray-600">Hoàn thành dự kiến: <b>${days} ngày</b></p>` : ''}
+    <h3 class="text-xl font-bold mt-2">${confirmed ? t('fin.confirmed') : t('fin.recorded')}</h3>
+    <p class="text-sm text-gray-600 mt-1">${t('fin.orderCode')} <b>${order.orderId}</b></p>
+    <p class="text-sm text-gray-600">${t('fin.amount')} <b>${orderMoney(order)}</b></p>
+    ${days ? `<p class="text-sm text-gray-600">${t('fin.eta', { days })}</p>` : ''}
 
     <div class="mt-4 bg-green-50 border border-green-200 rounded-xl p-4 text-left text-sm text-green-800">
-      <p class="font-semibold">🎉 Đơn hàng của bạn đã được tiếp nhận.</p>
-      <p class="mt-2">${confirmed ? 'Admin đã xác nhận thanh toán và đang xử lý đơn của bạn.' : 'Admin đã được thông báo và sẽ kiểm tra thanh toán.'}</p>
+      <p class="font-semibold">${t('fin.received')}</p>
+      <p class="mt-2">${confirmed ? t('fin.confirmedBody') : t('fin.recordedBody')}</p>
     </div>
 
     <div class="mt-4 bg-gray-50 rounded-xl p-4 text-left text-xs text-gray-600 space-y-1">
-      <p class="font-semibold text-gray-700 text-sm mb-1">Hướng dẫn theo dõi đơn</p>
-      <p>🔹 Lưu mã đơn <b>${order.orderId}</b> để tra cứu</p>
-      <p>🔹 Admin sẽ liên hệ qua: ${order.contact}</p>
-      <p>🔹 Bảo hành 30 ngày kể từ ngày đăng</p>
+      <p class="font-semibold text-gray-700 text-sm mb-1">${t('fin.tracking')}</p>
+      <p>${t('fin.save', { id: order.orderId })}</p>
+      ${order.paymentMethod === 'paypal'
+        ? `<p>${t('fin.paypalContact', { contact: order.contact })}</p>`
+        : `<p>${t('fin.contact', { contact: order.contact })}</p>`}
+      <p>${t('fin.warranty')}</p>
     </div>
 
     <div class="mt-4 text-sm text-gray-700">
-      <p class="font-semibold mb-1">Liên hệ hỗ trợ</p>
+      <p class="font-semibold mb-1">${t('fin.support')}</p>
       <p>📱 Zalo/Hotline: <b>0355448915</b></p>
       <p>💬 Whatsapp: <b>+84 355 448 915</b></p>
     </div>
 
-    <p class="mt-5 text-sm">Cảm ơn bạn đã sử dụng dịch vụ của Vicorp Review! 🌹🌹</p>
-    <button onclick="localStorage.removeItem('vicorp_pending_order');location.reload()" class="mt-5 w-full border-2 border-purple-600 text-purple-700 font-semibold py-3 rounded-xl hover:bg-purple-50">Đặt đơn mới</button>
+    <p class="mt-5 text-sm">${t('fin.thanks')}</p>
+    <button onclick="localStorage.removeItem('${ORDER_KEY}');location.reload()" class="mt-5 w-full border-2 border-purple-600 text-purple-700 font-semibold py-3 rounded-xl hover:bg-purple-50">${t('form.newOrder')}</button>
   `;
   const r = $('result');
   r.innerHTML = html;
   r.classList.remove('hidden');
-  r.scrollIntoView({behavior:'smooth', block:'start'});
+  if (opts.scroll !== false) r.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 /* ================= RESTORE ================= */
 (function restorePending() {
   try {
-    const raw = localStorage.getItem('vicorp_pending_order');
+    const raw = localStorage.getItem(ORDER_KEY);
     if (!raw) return;
     const order = JSON.parse(raw);
-    if (Date.now() - order.createdAt > 60 * 60 * 1000) { localStorage.removeItem('vicorp_pending_order'); return; }
+    if (Date.now() - order.createdAt > 60 * 60 * 1000) { localStorage.removeItem(ORDER_KEY); return; }
+    if (!order.lang) order.lang = (LANG === 'en') ? 'en' : 'vi';
+    if (!order.paymentMethod) order.paymentMethod = (order.lang === 'en') ? 'paypal' : 'vietqr';
+    if (!order.currency) order.currency = (order.paymentMethod === 'paypal') ? 'USD' : 'VND';
+    if (order.paymentMethod === 'paypal' && (typeof order.totalUsd !== 'number' || !order.totalUsd)) {
+      order.totalUsd = usdFrom(order);
+    }
     $('orderForm').classList.add('hidden');
     renderPayment(order);
   } catch (e) { /* ignore */ }
 })();
+
+/* ================= INIT ================= */
+$('linksBad').addEventListener('input', updateBadCount);
+$('quantity').addEventListener('input', updateTotal);
+$('priority').addEventListener('change', updateTotal);
+$('content').addEventListener('change', () => {
+  $('customHint').classList.toggle('hidden', $('content').value !== 'custom');
+});
+
+applyI18n();
 
 </script>
 </body>

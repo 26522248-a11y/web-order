@@ -33,9 +33,27 @@ async function sendTelegram(text) {
   return resp.json();
 }
 
+async function sendSheet(event, order) {
+  const url = process.env.GOOGLE_SHEET_WEBHOOK_URL || '';
+  if (!url) return { ok: false, skipped: true };
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event, order, at: new Date().toISOString() }),
+      signal: AbortSignal.timeout(5000),
+    });
+    return { ok: resp.ok };
+  } catch (e) {
+    console.error('sendSheet error:', e.message);
+    return { ok: false };
+  }
+}
+
 module.exports = {
   TG_TOKEN,
   TG_CHAT_ID,
   redis,
   sendTelegram,
+  sendSheet,
 };

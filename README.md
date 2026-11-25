@@ -51,3 +51,10 @@ Webhook SePay: `https://vicorp-order.vercel.app/api/sepay-webhook`
 
 - Zalo/Hotline: 0355448915
 - Whatsapp: +84 355 448 915
+
+## Tính năng mới (2026-11)
+
+- **Song ngữ EN**: tự phát hiện ngôn ngữ trình duyệt, khách nước ngoài xem giao diện tiếng Anh (`lang: 'vi' | 'en'`).
+- **PayPal cho khách ngoại**: đơn EN thanh toán qua PayPal tới `nguyenxuanvi.0403.08@gmail.com` (không qua SePay). Admin nhận Telegram ngay khi đơn được tạo và tự xác nhận thanh toán thủ công.
+- **Ghi đơn tự động vào Google Sheet**: mọi đơn được đẩy qua Apps Script webhook (`event: 'created'`, `event: 'paid'`). Cấu hình bằng env `GOOGLE_SHEET_WEBHOOK_URL` — xem `SETUP-GOOGLESHEET.md`.
+
