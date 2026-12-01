@@ -1,8 +1,16 @@
 const crypto = require('crypto');
-const { redis, sendTelegram, sendSheet, TG_TOKEN } = require('./_lib');
+const { redis, sendTelegram, sendSheet, normalizeOrderType, TG_TOKEN } = require('./_lib');
 
 const SEPAY_API_KEY = process.env.SEPAY_API_KEY || '';
 const SEPAY_WEBHOOK_SECRET = process.env.SEPAY_WEBHOOK_SECRET || '';
+const ORDER_TTL_SECONDS = 30 * 24 * 3600;
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
 
 function extractCode(text) {
   if (!text) return null;
@@ -116,7 +124,7 @@ module.exports = async function handler(req, res) {
       await sendTelegram(
         `💰 <b>TIỀN VÀO (SePay)</b>\n\n` +
         `Số tiền: <b>${amount.toLocaleString('vi-VN')}₫</b>\n` +
-        `Nội dung: ${content || '(trống)'}\n\n` +
+        `Nội dung: ${esc(content) || '(trống)'}\n\n` +
         `⚠️ Không tìm thấy mã đơn (YF...) — kiểm tra thủ công.`
       );
       return res.status(200).json({ success: true, matched: false });
@@ -127,9 +135,9 @@ module.exports = async function handler(req, res) {
       await sendTelegram(
         `💰 <b>TIỀN VÀO (SePay)</b>\n\n` +
         `Số tiền: <b>${amount.toLocaleString('vi-VN')}₫</b>\n` +
-        `Mã: <code>${transferNote}</code>\n` +
-        `Nội dung: ${content}\n\n` +
-        `⚠️ Mã này không khớp đơn nào (có thể đã hết hạn 2 giờ).`
+        `Mã: <code>${esc(transferNote)}</code>\n` +
+        `Nội dung: ${esc(content)}\n\n` +
+        `⚠️ Mã này không khớp đơn nào (có thể đã hết hạn 24 giờ).`
       );
       return res.status(200).json({ success: true, matched: false });
     }
@@ -147,7 +155,7 @@ module.exports = async function handler(req, res) {
     const rawOrder = await redis('GET', `order:${orderId}`);
     if (!rawOrder) {
       await sendTelegram(
-        `💰 <b>TIỀN VÀO (SePay)</b>\nMã <code>${transferNote}</code> — đơn đã hết hạn.\nSố tiền: <b>${amount.toLocaleString('vi-VN')}₫</b>`
+        `💰 <b>TIỀN VÀO (SePay)</b>\nMã <code>${esc(transferNote)}</code> — đơn không còn trong hệ thống.\nSố tiền: <b>${amount.toLocaleString('vi-VN')}₫</b>`
       );
       return res.status(200).json({ success: true, matched: false });
     }
@@ -156,11 +164,14 @@ module.exports = async function handler(req, res) {
     if (order.status === 'PAID') return res.status(200).json({ success: true, already: true });
 
     const expected = Number(order.total || 0);
+    const enough = amount >= expected;
+    const type = normalizeOrderType(order);
+
     order.status = 'PAID';
     order.paidAt = Date.now();
     order.paidAmount = amount;
     order.sepayId = id || null;
-    await redis('SET', `order:${orderId}`, JSON.stringify(order), 'EX', 7200);
+    await redis('SET', `order:${orderId}`, JSON.stringify(order), 'EX', ORDER_TTL_SECONDS);
 
     // Cập nhật Google Sheet — lỗi ở đây không được ảnh hưởng luồng xác nhận
     try {
@@ -169,28 +180,43 @@ module.exports = async function handler(req, res) {
       console.error('sepay sendSheet:', e.message);
     }
 
-    const enough = amount >= expected;
+    const typeLabel =
+      type === 'seo'
+        ? '🚀 Gói SEO & Hunting'
+        : type === 'badreview'
+        ? '🧹 Xoá đánh giá xấu'
+        : '⭐ Đánh giá 5 sao';
+
     const lines = [];
     lines.push(enough ? '✅ <b>ĐÃ NHẬN THANH TOÁN</b>' : '⚠️ <b>NHẬN TIỀN THIẾU</b>');
     lines.push('');
-    lines.push(`📋 Mã đơn: <code>${order.orderId}</code>`);
+    lines.push(`📋 Mã đơn: <code>${esc(order.orderId)}</code>`);
     lines.push(`🕐 ${new Date().toLocaleString('vi-VN')}`);
-    lines.push(`👤 Liên hệ: ${order.contact}`);
-    lines.push(`📦 ${order.is5 ? 'Đánh giá 5 sao' : 'Xoá đánh giá xấu'} — ${order.platform?.emoji || ''} ${order.platform?.label || ''}`);
-    if (order.is5) {
-      lines.push(`🔗 Link: ${order.links?.[0] || ''}`);
-      lines.push(`🔢 Số lượng: ${order.qty} đánh giá`);
-      lines.push(`✍️ Nội dung: ${order.content === 'random' ? '🎲 Random' : '✏️ Tuỳ chỉnh'}`);
+    lines.push(`👤 Liên hệ: ${esc(order.contact)}`);
+    lines.push(`📦 ${typeLabel} — ${esc(order.platform?.emoji || '')} ${esc(order.platform?.label || '')}`);
+
+    if (type === '5star') {
+      lines.push(`🔗 Link: ${esc(order.links?.[0] || '')}`);
+      lines.push(`🔢 Số lượng: ${esc(order.qty)} đánh giá`);
+      lines.push(`✍️ Nội dung: ${order.content === 'random' ? '🎲 Tự động' : '✏️ Tuỳ chỉnh'}`);
+    } else if (type === 'seo') {
+      if (order.links?.[0]) lines.push(`🔗 Kênh/Maps: ${esc(order.links[0])}`);
+      lines.push(`🗓️ Thời hạn: ${esc(order.qty || 1)} tháng`);
     } else {
-      lines.push(`🔢 Số link: ${order.qty}`);
-      (order.links || []).forEach((l, i) => lines.push(`   ${i + 1}. ${l}`));
+      lines.push(`🔢 Số link: ${esc(order.qty)}`);
+      (order.links || []).forEach((l, i) => lines.push(`   ${i + 1}. ${esc(l)}`));
       lines.push(`⚡ Ưu tiên: ${order.priority === 'urgent' ? '🔴 Khẩn cấp' : '🟡 Thường'}`);
     }
-    if (order.note) lines.push(`📝 Ghi chú: ${order.note}`);
+
+    if (order.industry) lines.push(`🏢 Ngành / Khu vực: ${esc(order.industry)}`);
+    if (order.note) lines.push(`📝 Ghi chú: ${esc(order.note)}`);
+    if (order.customReviews) {
+      lines.push(`💬 Nội dung tuỳ chỉnh:\n<code>${esc(String(order.customReviews).slice(0, 500))}</code>`);
+    }
     lines.push('');
     lines.push(`💰 Cần: <b>${expected.toLocaleString('vi-VN')}₫</b>`);
     lines.push(`💵 Nhận: <b>${amount.toLocaleString('vi-VN')}₫</b>`);
-    lines.push(`📝 NDCK: <code>${order.transferNote}</code>`);
+    lines.push(`📝 NDCK: <code>${esc(order.transferNote)}</code>`);
     lines.push('');
     lines.push(enough ? '🎉 Tự động xác nhận qua SePay.' : '⚠️ Nhận ít hơn đơn giá — kiểm tra lại.');
 
@@ -208,7 +234,7 @@ async function handleTelegramOrder(res, { orderId, amount, transferNote }) {
     if (!rawMeta) {
       await sendTelegram(
         `💰 <b>TIỀN VÀO (SePay)</b>\n` +
-        `Mã <code>${transferNote}</code> nhưng không tìm thấy đơn Telegram (có thể hết hạn).\n` +
+        `Mã <code>${esc(transferNote)}</code> nhưng không tìm thấy đơn Telegram (có thể hết hạn).\n` +
         `Số tiền: <b>${amount.toLocaleString('vi-VN')}₫</b>`
       );
       return res.status(200).json({ success: true, matched: false });
@@ -233,7 +259,7 @@ async function handleTelegramOrder(res, { orderId, amount, transferNote }) {
       const cust = [
         '✅ <b>THANH TOÁN THÀNH CÔNG!</b>',
         '',
-        `📋 Mã đơn: <code>${orderId}</code>`,
+        `📋 Mã đơn: <code>${esc(orderId)}</code>`,
         `💰 Số tiền: <b>${amount.toLocaleString('vi-VN')}₫</b>`,
         `🕐 Thời gian: ${now.toLocaleString('vi-VN')}`,
       ];
@@ -264,14 +290,14 @@ async function handleTelegramOrder(res, { orderId, amount, transferNote }) {
       [
         enough ? '✅ <b>ĐÃ NHẬN THANH TOÁN (Telegram bot)</b>' : '⚠️ <b>NHẬN TIỀN THIẾU (Telegram bot)</b>',
         '',
-        `📋 Mã đơn: <code>${orderId}</code>`,
+        `📋 Mã đơn: <code>${esc(orderId)}</code>`,
         `🕐 ${now.toLocaleString('vi-VN')}`,
-        `👤 Chat ID: ${meta.chatId || '-'}`,
-        `📦 ${meta.summary || '-'}`,
+        `👤 Chat ID: ${esc(meta.chatId || '-')}`,
+        `📦 ${esc(meta.summary || '-')}`,
         '',
         `💰 Cần: <b>${expected.toLocaleString('vi-VN')}₫</b>`,
         `💵 Nhận: <b>${amount.toLocaleString('vi-VN')}₫</b>`,
-        `📝 NDCK: <code>${transferNote}</code>`,
+        `📝 NDCK: <code>${esc(transferNote)}</code>`,
         '',
         '🎉 Tự động xác nhận qua SePay.',
       ].join('\n')

@@ -1,9 +1,9 @@
-const { redis } = require('./_lib');
+const { redis, normalizeOrderType } = require('./_lib');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  const code = (req.query && req.query.code) || '';
+  const code = String((req.query && req.query.code) || '').trim().toUpperCase();
   if (!code) return res.status(400).json({ error: 'missing_code' });
 
   try {
@@ -13,9 +13,17 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({
       status: order.status || 'PENDING',
       paidAt: order.paidAt || null,
+      createdAt: order.createdAt || null,
       orderId: order.orderId,
       total: order.total,
+      totalUsd: order.totalUsd || null,
+      currency: order.currency || 'VND',
+      paymentMethod: order.paymentMethod || 'vietqr',
       transferNote: order.transferNote,
+      type: normalizeOrderType(order),
+      qty: order.qty || 1,
+      priority: order.priority || null,
+      platform: order.platform || null,
     });
   } catch (e) {
     console.error('order-status error:', e.message);

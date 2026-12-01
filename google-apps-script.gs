@@ -160,7 +160,10 @@ function markPaid_(sheet, order) {
 /* ----------------------------- Helpers ------------------------------ */
 
 function typeOf_(order) {
-  if (order.type === '5-star' || order.type === 'bad-removal') return order.type;
+  var raw = String((order && order.type) || '').toLowerCase();
+  if (raw === 'seo' || raw === 'seo-monthly') return 'seo-monthly';
+  if (raw === '5star' || raw === '5-star') return '5-star';
+  if (raw === 'badreview' || raw === 'bad-removal') return 'bad-removal';
   return order.is5 ? '5-star' : 'bad-removal';
 }
 
