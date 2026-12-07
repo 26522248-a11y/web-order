@@ -12,10 +12,10 @@
 
   const PLATFORMS = {
     '5star': [
-      { id: 'google_vn',   icon: 'google',      emoji: '🔵', label: 'Google Việt Nam',   labelEn: 'Google Vietnam',       price: 50000,  usd: 2,  subVi: 'Tài khoản Local Guide VN thật', subEn: 'Real VN Local Guide profiles' },
-      { id: 'google_intl', icon: 'google',      emoji: '🔵', label: 'Google Quốc Tế',    labelEn: 'Google International', price: 200000, usd: 8,  subVi: 'US, UK, AU, CA, EU — IP bản địa', subEn: 'US, UK, AU, CA, EU native IPs' },
-      { id: 'tripadvisor', icon: 'tripadvisor', emoji: '🟢', label: 'TripAdvisor',       labelEn: 'TripAdvisor',          price: 250000, usd: 10, subVi: 'Tối ưu Nhà hàng, Hotel, Spa, Tour', subEn: 'Ideal for Hotels, Dining, Tours, Spas' },
-      { id: 'yelp',        icon: 'yelp',        emoji: '🔴', label: 'Yelp',              labelEn: 'Yelp',                 price: 350000, usd: 14, subVi: 'Tài khoản aged chống lọc Recommendation', subEn: 'Aged profiles built to stick' },
+      { id: 'google_vn',   icon: 'google',      emoji: '🔵', label: 'Google Việt Nam',   labelEn: 'Google Vietnam',       price: 75000,  usd: 3,  subVi: 'Tài khoản Local Guide VN thật', subEn: 'Real VN Local Guide profiles' },
+      { id: 'google_intl', icon: 'google',      emoji: '🔵', label: 'Google Quốc Tế',    labelEn: 'Google International', price: 250000, usd: 10, subVi: 'US, UK, AU, CA, EU — IP bản địa', subEn: 'US, UK, AU, CA, EU native IPs' },
+      { id: 'tripadvisor', icon: 'tripadvisor', emoji: '🟢', label: 'TripAdvisor',       labelEn: 'TripAdvisor',          price: 350000, usd: 14, subVi: 'Tối ưu Nhà hàng, Hotel, Spa, Tour', subEn: 'Ideal for Hotels, Dining, Tours, Spas' },
+      { id: 'yelp',        icon: 'yelp',        emoji: '🔴', label: 'Yelp',              labelEn: 'Yelp',                 price: 500000, usd: 20, subVi: 'Tài khoản aged chống lọc Recommendation', subEn: 'Aged profiles built to stick' },
     ],
     badreview: [
       { id: 'google',      icon: 'google',      emoji: '🔵', label: 'Google Maps', labelEn: 'Google Maps', price: 1500000, urgentPrice: 2000000, usd: 60, urgentUsd: 80, subVi: 'Nhận đơn là xoá 100%, không cần vi phạm', subEn: '100% removal commitment once accepted' },

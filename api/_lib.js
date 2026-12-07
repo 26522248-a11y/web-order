@@ -10,10 +10,10 @@ const localStore = global.__vicorpLocalRedis || (global.__vicorpLocalRedis = new
 
 const PRICING = {
   '5star': {
-    google_vn:   { price: 50000,  usd: 2,  emoji: '🔵', labelVi: 'Google Việt Nam',   labelEn: 'Google Vietnam' },
-    google_intl: { price: 200000, usd: 8,  emoji: '🔵', labelVi: 'Google Nước Ngoài', labelEn: 'Google International' },
-    tripadvisor: { price: 250000, usd: 10, emoji: '🟢', labelVi: 'TripAdvisor',       labelEn: 'TripAdvisor' },
-    yelp:        { price: 350000, usd: 14, emoji: '🔴', labelVi: 'Yelp',              labelEn: 'Yelp' },
+    google_vn:   { price: 75000,  usd: 3,  emoji: '🔵', labelVi: 'Google Việt Nam',   labelEn: 'Google Vietnam' },
+    google_intl: { price: 250000, usd: 10, emoji: '🔵', labelVi: 'Google Nước Ngoài', labelEn: 'Google International' },
+    tripadvisor: { price: 350000, usd: 14, emoji: '🟢', labelVi: 'TripAdvisor',       labelEn: 'TripAdvisor' },
+    yelp:        { price: 500000, usd: 20, emoji: '🔴', labelVi: 'Yelp',              labelEn: 'Yelp' },
   },
   badreview: {
     google:      { price: 1500000, urgentPrice: 2000000, usd: 60, urgentUsd: 80, emoji: '🔵', labelVi: 'Google Maps', labelEn: 'Google Maps' },

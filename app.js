@@ -209,8 +209,8 @@
     $('calcPreviewAfter').textContent = projected + '★';
     $('calcNeededVal').textContent = '+' + needed + ' ' + t('calc.needUnit');
 
-    const unitVnd = LANG === 'en' ? 200000 : 50000;
-    const unitUsd = LANG === 'en' ? 8 : 2;
+    const unitVnd = LANG === 'en' ? 250000 : 75000;
+    const unitUsd = LANG === 'en' ? 10 : 3;
     const costStr = LANG === 'en' ? fmtUsd(needed * unitUsd) : fmtVnd(needed * unitVnd);
     const days = Math.max(2, Math.ceil(needed / DAILY_RATE));
 
