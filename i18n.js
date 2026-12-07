@@ -23,8 +23,8 @@
       { id: 'yelp',        icon: 'yelp',        emoji: '🔴', label: 'Yelp',        labelEn: 'Yelp',        price: 1500000, urgentPrice: 2000000, usd: 60, urgentUsd: 80, subVi: 'Gỡ triệt để, hoàn tiền nếu không thành công', subEn: 'Full refund guarantee if not removed' },
     ],
     seo: [
-      { id: 'seo_basic', icon: 'seo_basic', emoji: '🚀', label: 'Gói SEO Cơ Bản (100+ bài/tháng)',       labelEn: 'Starter SEO (100+ posts/mo)',        price: 799000,  usd: 32, subVi: 'Facebook, Instagram, TikTok · Duyệt trước khi đăng', subEn: 'FB, IG, TikTok · Pre-approved content' },
-      { id: 'seo_pro',   icon: 'seo_pro',   emoji: '🔥', label: 'Gói SEO & Hunting Toàn Diện (300+ bài)', labelEn: 'Full SEO & Hunting (300+ posts/mo)', price: 1299000, usd: 52, subVi: '7 nền tảng + Săn khách bán kính địa phương + Inbox 1-1', subEn: '7 platforms + Local Client Hunting + 1-on-1 DM' },
+      { id: 'seo_basic', icon: 'seo_basic', emoji: '🚀', label: 'Gói SEO Cơ Bản (100+ bài/tháng)',       labelEn: 'Starter SEO (100+ posts/mo)',        price: 1699000, usd: 68,  subVi: 'Facebook, Instagram, TikTok · Duyệt trước khi đăng', subEn: 'FB, IG, TikTok · Pre-approved content' },
+      { id: 'seo_pro',   icon: 'seo_pro',   emoji: '🔥', label: 'Gói SEO & Hunting Toàn Diện (300+ bài)', labelEn: 'Full SEO & Hunting (300+ posts/mo)', price: 2999000, usd: 120, subVi: '7 nền tảng + Săn khách bán kính địa phương + Inbox 1-1', subEn: '7 platforms + Local Client Hunting + 1-on-1 DM' },
     ],
   };
 
@@ -68,7 +68,7 @@
   /* ================= BILINGUAL DICTIONARY ================= */
   const I18N = {
     vi: {
-      'doc.title': 'Vicorp Review — Đánh Giá 5 Sao Google, TripAdvisor, Yelp | Xoá Review Xấu & Gói SEO Từ 799k',
+      'doc.title': 'Vicorp Review — Đánh Giá 5 Sao Google, TripAdvisor, Yelp | Xoá Review Xấu & Gói SEO Từ 1.699k',
       'nav.pricing': 'Bảng giá',
       'nav.seo': 'Gói SEO',
       'nav.process': 'Quy trình',
@@ -128,9 +128,9 @@
       'seo.sub': 'Duy trì hiện diện mỗi ngày trên mạng xã hội và chủ động kéo khách thực tế quanh khu vực về Google Maps & Fanpage của bạn.',
       'seo.p1.tag': 'Gói Cơ Bản · Phổ biến',
       'seo.p1.name': 'SEO Doanh Nghiệp Cơ Bản',
-      'seo.p1.price': '799.000₫',
+      'seo.p1.price': '1.699.000₫',
       'seo.perMonth': '/ tháng',
-      'seo.p1.usd': '≈ $32 / tháng · Huỷ bất kỳ lúc nào',
+      'seo.p1.usd': '≈ $68 / tháng · Huỷ bất kỳ lúc nào',
       'seo.p1.f1': '<b>100+ bài đăng/tháng</b> đều đặn mỗi ngày',
       'seo.p1.f2': 'Triển khai trên <b>Facebook Fanpage, Instagram, TikTok</b>',
       'seo.p1.f3': 'Biên soạn trọn gói nội dung + thiết kế ảnh theo thương hiệu',
@@ -138,8 +138,8 @@
       'seo.p2.ribbon': 'Toàn diện & Hiệu quả nhất',
       'seo.p2.tag': 'Gói Tăng Trưởng · Có Hunting',
       'seo.p2.name': 'SEO & Hunting Khách Hàng Toàn Diện',
-      'seo.p2.price': '1.299.000₫',
-      'seo.p2.usd': '≈ $52 / tháng · Tối ưu chuyển đổi địa phương',
+      'seo.p2.price': '2.999.000₫',
+      'seo.p2.usd': '≈ $120 / tháng · Tối ưu chuyển đổi địa phương',
       'seo.p2.f1': '<b>300+ bài đăng/tháng</b> phủ sóng tần suất cao',
       'seo.p2.f2': 'Đa nền tảng: <b>FB, IG, TikTok, X, Threads, Zalo & Google Maps</b>',
       'seo.p2.f3': '<b>Hunting Local Client:</b> tìm & tiếp cận khách hàng tiềm năng trong bán kính quanh bạn',
@@ -168,7 +168,7 @@
       'proof.2.body': '“Khách quốc tế cực kỳ xem trọng review tiếng Anh trên TripAdvisor và Google. Nội dung bên Vicorp viết rất tự nhiên, đúng trải nghiệm thực tế của khách lưu trú.”',
       'proof.3.badge': '+180 khách inbox/tháng',
       'proof.3.title': 'Nail & Lash Lounge (California & Sydney)',
-      'proof.3.body': '“Mình dùng combo Google Quốc Tế + Gói SEO Hunting 1.299k. Không cần thuê nhân sự social riêng mà fanpage ngày nào cũng có bài đẹp và khách địa phương đặt lịch đều.”',
+      'proof.3.body': '“Mình dùng combo Google Quốc Tế + Gói SEO Hunting 2.999k. Không cần thuê nhân sự social riêng mà fanpage ngày nào cũng có bài đẹp và khách địa phương đặt lịch đều.”',
 
       'form.eyebrow': 'Khởi tạo đơn hàng tự động',
       'form.title': 'Đặt đơn dịch vụ trực tuyến',
@@ -306,8 +306,8 @@
       'faq.a3': 'Không cần. Với Google Maps, TripAdvisor và Yelp, ngay khi Vicorp tiếp nhận đơn là cam kết xử lý gỡ thành công. Trường hợp hy hữu không gỡ được trong khung cam kết, chúng tôi hoàn tiền 100%.',
       'faq.q4': 'Tôi có thể tự gửi nội dung đánh giá hoặc hình ảnh thực tế của quán không?',
       'faq.a4': 'Hoàn toàn được! Ở Bước 3, bạn có thể chọn “Nội dung tự soạn” để dán trực tiếp kịch bản review ngay trên web, hoặc gửi kèm bộ ảnh thực tế qua Zalo 0355448915 kèm Mã đơn hàng.',
-      'faq.q5': 'Gói SEO 799k và 1.299k/tháng triển khai như thế nào?',
-      'faq.a5': 'Sau khi đăng ký, quản lý dự án sẽ liên hệ tiếp nhận thông tin thương hiệu, lên lịch biên tập 100+ hoặc 300+ bài đăng/tháng đa nền tảng. Riêng gói 1.299k bao gồm đội ngũ Hunting chủ động tìm kiếm, bình luận và nhắn tin trực tiếp kéo khách hàng tiềm năng trong khu vực địa phương về fanpage/Maps của bạn.',
+      'faq.q5': 'Gói SEO 1.699k và 2.999k/tháng triển khai như thế nào?',
+      'faq.a5': 'Sau khi đăng ký, quản lý dự án sẽ liên hệ tiếp nhận thông tin thương hiệu, lên lịch biên tập 100+ hoặc 300+ bài đăng/tháng đa nền tảng. Riêng gói 2.999k bao gồm đội ngũ Hunting chủ động tìm kiếm, bình luận và nhắn tin trực tiếp kéo khách hàng tiềm năng trong khu vực địa phương về fanpage/Maps của bạn.',
 
       'trk.title': 'Tra cứu tiến độ đơn hàng',
       'trk.placeholder': 'Nhập mã đơn (VD: WEB-20261201-ABCD)',
@@ -385,9 +385,9 @@
       'seo.sub': 'Consistent daily social publishing combined with proactive local outreach that drives real nearby customers straight to your listing.',
       'seo.p1.tag': 'Starter Plan · Popular',
       'seo.p1.name': 'Starter Business SEO Package',
-      'seo.p1.price': '$32',
+      'seo.p1.price': '$68',
       'seo.perMonth': '/ month',
-      'seo.p1.usd': '≈ 799,000₫ / mo · Cancel anytime',
+      'seo.p1.usd': '≈ 1,699,000₫ / mo · Cancel anytime',
       'seo.p1.f1': '<b>100+ published posts/month</b> across channels',
       'seo.p1.f2': 'Covers <b>Facebook Page, Instagram & TikTok</b>',
       'seo.p1.f3': 'Done-for-you copywriting + branded graphics',
@@ -395,8 +395,8 @@
       'seo.p2.ribbon': 'Most Complete Growth Engine',
       'seo.p2.tag': 'Full Service · Includes Hunting',
       'seo.p2.name': 'Full SEO & Local Client Hunting',
-      'seo.p2.price': '$52',
-      'seo.p2.usd': '≈ 1,299,000₫ / mo · Maximum local lead generation',
+      'seo.p2.price': '$120',
+      'seo.p2.usd': '≈ 2,999,000₫ / mo · Maximum local lead generation',
       'seo.p2.f1': '<b>300+ published posts/month</b> high-frequency presence',
       'seo.p2.f2': '7 platforms: <b>FB, IG, TikTok, X, Threads, Zalo & Google Maps</b>',
       'seo.p2.f3': '<b>Local Client Hunting:</b> find & engage prospects inside your local radius',
@@ -425,7 +425,7 @@
       'proof.2.body': '“International travelers check TripAdvisor and Google religiously. Every review read naturally and matched our actual guest experience.”',
       'proof.3.badge': '+180 local leads / month',
       'proof.3.title': 'Nail & Lash Studio (California & Sydney)',
-      'proof.3.body': '“Combining Google International reviews with the $52/mo Full SEO & Hunting plan keeps our pages active daily and brings steady local bookings without hiring an agency.”',
+      'proof.3.body': '“Combining Google International reviews with the $120/mo Full SEO & Hunting plan keeps our pages active daily and brings steady local bookings without hiring an agency.”',
 
       'form.eyebrow': 'Automated Self-Serve Checkout',
       'form.title': 'Configure Your Order',
@@ -564,7 +564,7 @@
       'faq.q4': 'Can I provide my own custom review texts or real photos?',
       'faq.a4': 'Absolutely! Select “Your Custom Review Text” in Step 3 to paste your scripts right into the checkout form, or send photos directly to our WhatsApp (+84 355 448 915) quoting your Order ID.',
       'faq.q5': 'How do the Monthly SEO & Local Client Hunting packages work?',
-      'faq.a5': 'Within 24 hours of subscribing, your dedicated manager aligns on your brand voice and schedules 100+ or 300+ monthly posts across platforms. On the $52/mo Full Plan, our outreach specialists also actively find and message local prospects in your target radius.',
+      'faq.a5': 'Within 24 hours of subscribing, your dedicated manager aligns on your brand voice and schedules 100+ or 300+ monthly posts across platforms. On the $120/mo Full Plan, our outreach specialists also actively find and message local prospects in your target radius.',
 
       'trk.title': 'Track Your Order Status',
       'trk.placeholder': 'Enter Order ID (e.g. WEB-20261201-ABCD)',

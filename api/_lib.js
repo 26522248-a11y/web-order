@@ -21,8 +21,8 @@ const PRICING = {
     yelp:        { price: 1500000, urgentPrice: 2000000, usd: 60, urgentUsd: 80, emoji: '🔴', labelVi: 'Yelp',        labelEn: 'Yelp' },
   },
   seo: {
-    seo_basic: { price: 799000,  usd: 32, emoji: '🚀', labelVi: 'Gói SEO Cơ Bản (100+ bài/tháng)',       labelEn: 'Starter SEO (100+ posts/mo)' },
-    seo_pro:   { price: 1299000, usd: 52, emoji: '🔥', labelVi: 'Gói SEO & Hunting Toàn Diện (300+ bài)', labelEn: 'Full SEO & Hunting (300+ posts/mo)' },
+    seo_basic: { price: 1699000, usd: 68,  emoji: '🚀', labelVi: 'Gói SEO Cơ Bản (100+ bài/tháng)',       labelEn: 'Starter SEO (100+ posts/mo)' },
+    seo_pro:   { price: 2999000, usd: 120, emoji: '🔥', labelVi: 'Gói SEO & Hunting Toàn Diện (300+ bài)', labelEn: 'Full SEO & Hunting (300+ posts/mo)' },
   },
 };
 
